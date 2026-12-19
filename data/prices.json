@@ -1,5 +1,5 @@
 {
-  "_readme": "USD per 1M tokens. Only entries with status 'verified' are published. A price becomes verified only after reading it on the provider's official pricing page (source_url) \u2014 record the date in verified_on. 'candidate' values come from search snapshots of the official page cross-checked with LiteLLM's community file and MUST NOT be published. 'cached_input' = cache hits/reads price. Cache write surcharges are not modelled yet.",
+  "_readme": "USD per 1M tokens. Only entries with status 'verified' are published. A price becomes verified only after reading it on the provider's official pricing page (source_url) \u2014 record the date in verified_on. 'candidate' values come from search snapshots of the official page cross-checked with LiteLLM's community file and MUST NOT be published. 'cached_input' = cache hits/reads price. Cache write surcharges are not modelled yet. A model with 'valid_until' + 'next' has an announced price change: the build picks the price valid on the build date.",
   "providers": {
     "anthropic": {
       "name": "Anthropic",
@@ -17,7 +17,7 @@
       "name": "Google",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "batch_discount": 0.5,
-      "batch_status": "candidate"
+      "batch_status": "verified"
     }
   },
   "models": [
@@ -141,31 +141,76 @@
     },
     {
       "provider": "google",
-      "id": "gemini-3.1-pro-preview",
-      "name": "Gemini 3.1 Pro (preview)",
-      "input": 2,
+      "id": "gemini-4-carbon",
+      "name": "Gemini Carbon",
+      "input": 4,
       "cached_input": 0.2,
-      "output": 12,
-      "context": 1048576,
-      "long": {
-        "threshold": 200000,
-        "input": 4,
-        "cached_input": 0.4,
-        "output": 18
-      },
-      "status": "candidate",
-      "verified_on": null
+      "output": 20,
+      "context": null,
+      "status": "verified",
+      "verified_on": "2026-12-19"
     },
     {
       "provider": "google",
-      "id": "gemini-3-flash-preview",
-      "name": "Gemini 3 Flash (preview)",
-      "input": 0.5,
-      "cached_input": 0.05,
-      "output": 3,
-      "context": 1048576,
-      "status": "candidate",
-      "verified_on": null
+      "id": "gemini-4-neon",
+      "name": "Gemini Neon",
+      "input": 3,
+      "cached_input": 0.15,
+      "output": 15,
+      "context": null,
+      "status": "verified",
+      "verified_on": "2026-12-19"
+    },
+    {
+      "provider": "google",
+      "id": "gemini-helium",
+      "name": "Gemini Helium",
+      "input": 1.5,
+      "cached_input": 0.075,
+      "output": 7.5,
+      "context": null,
+      "status": "verified",
+      "verified_on": "2026-12-19"
+    },
+    {
+      "provider": "google",
+      "id": "gemini-4-hydrogen",
+      "name": "Gemini Hydrogen",
+      "input": 1.5,
+      "cached_input": 0.075,
+      "output": 7.5,
+      "context": null,
+      "status": "verified",
+      "verified_on": "2026-12-19"
+    },
+    {
+      "provider": "google",
+      "id": "gemini-3.8-flash",
+      "name": "Gemini 3.8 Flash",
+      "input": 0.75,
+      "cached_input": 0.075,
+      "output": 3.75,
+      "context": null,
+      "status": "verified",
+      "verified_on": "2026-12-19",
+      "valid_until": "2026-12-31",
+      "next": {
+        "from": "2027-01-01",
+        "input": 1.5,
+        "cached_input": 0.15,
+        "output": 7.5
+      }
+    },
+    {
+      "provider": "google",
+      "id": "gemini-3.5-flash-lite",
+      "name": "Gemini 3.5 Flash-Lite",
+      "input": 0.3,
+      "cached_input": 0.03,
+      "output": 2.5,
+      "context": null,
+      "status": "verified",
+      "verified_on": "2026-12-19"
     }
   ]
 }
