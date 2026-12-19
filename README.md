@@ -12,4 +12,4 @@ Verified AI API pricing and LLM cost calculators. Static Astro site, logic in `s
 - Repo setting needed: *Settings → Actions → General → Allow GitHub Actions to create and approve pull requests*.
 
 ## Cloudflare Pages
-Preset Astro · build `npm run ci` · output `dist` · env `NODE_VERSION=22`, `SITE_URL=https://tokenmath.pages.dev` (or the final domain).
+Preset Astro · build `npm run ci` · output `dist` · env `NODE_VERSION=22`, `SITE_URL=https://tokenmath-cqw.pages.dev` (or the final domain).

@@ -12,7 +12,7 @@ for (const [id, p] of Object.entries(data.providers)) {
   let text = null;
   for (const url of urls) {
     try {
-      const res = await fetch(url, { headers: { 'User-Agent': 'tokenmath-price-check/1.0 (+https://tokenmath.pages.dev/about/)' }, redirect: 'follow' });
+      const res = await fetch(url, { headers: { 'User-Agent': 'tokenmath-price-check/1.0 (+https://tokenmath-cqw.pages.dev/about/)' }, redirect: 'follow' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const body = await res.text();
       const isMd = (res.headers.get('content-type') || '').match(/markdown|text\/plain/) || /^---\n|^# /.test(body);
