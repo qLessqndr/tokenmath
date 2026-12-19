@@ -26,3 +26,14 @@ describe('price data integrity', () => {
     expect(publishedModels(data, false).every((m) => m.status === 'verified')).toBe(true);
   });
 });
+describe('verified prices match the official snapshots (2026-12-19)', () => {
+  const by = Object.fromEntries(data.models.map((m) => [m.id, m]));
+  it('Anthropic', () => {
+    expect([by['claude-opus-5-5'].input, by['claude-opus-5-5'].cached_input, by['claude-opus-5-5'].output]).toEqual([4, 0.2, 20]);
+    expect(by['claude-haiku-5-5'].long).toEqual({ threshold: 100000, input: 0.5, cached_input: 0.05, output: 2.5 });
+  });
+  it('OpenAI', () => {
+    expect([by['gpt-6.3-astra'].input, by['gpt-6.3-astra'].cached_input, by['gpt-6.3-astra'].output]).toEqual([8, 0.4, 40]);
+    expect(by['gpt-6-luna'].long.threshold).toBe(272000);
+  });
+});

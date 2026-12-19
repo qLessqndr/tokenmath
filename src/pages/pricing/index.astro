@@ -4,7 +4,7 @@ import { publishedModels, providers, previewMode } from '../../lib/prices.js';
 const models = publishedModels();
 const f = (x: number | null | undefined) => (x == null ? '—' : '$' + x.toLocaleString('en-US', { maximumFractionDigits: 3 }));
 ---
-<Base title="AI API pricing per 1M tokens, with official sources | tokenmath" description="Input, cached input and output prices for GPT, Claude and Gemini APIs. Each price links to the provider's official pricing page with the date we verified it.">
+<Base title="AI API pricing per 1M tokens, with official sources | tokenmath" description="Input, cached input and output prices for OpenAI GPT and Anthropic Claude APIs. Each price links to the provider's official pricing page with the date we verified it.">
   <h1>AI API pricing, with official sources</h1>
   <p class="lead">USD per 1 million tokens. We publish a price only after reading it on the provider's official page; the date shows when.</p>
   {previewMode && <p class="unverified"><strong>Preview:</strong> unverified candidate values, not for publication.</p>}
