@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE_NAME, SITE_TAGLINE, TOOLS, COMING } from '../site.js';
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: Astro.site?.href, inLanguage: 'en' }];
+---
+<Base title={`${SITE_NAME}: ${SITE_TAGLINE}`} description="Free calculators for the real cost of running AI: LLM API costs, pricing with official sources, and soon VRAM and GPU vs API break-even." {jsonld}>
+  <h1>What does your AI actually cost?</h1>
+  <p class="lead">Free calculators built on prices checked against the providers' official pages, each with its verification date.</p>
+  <ul class="tools">{TOOLS.map((t) => <li><a href={t.href}>{t.label}</a>: {t.desc}</li>)}</ul>
+  <h2>Coming next</h2>
+  <ul class="tools">{COMING.map((c) => <li class="note">{c}</li>)}</ul>
+</Base>

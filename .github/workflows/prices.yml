@@ -1,0 +1,29 @@
+name: official-price-snapshots
+on:
+  schedule: [{ cron: '17 6 * * *' }]
+  workflow_dispatch:
+permissions: { contents: write, pull-requests: write, issues: write }
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Download official pricing pages
+        run: node scripts/fetch-sources.mjs
+      - name: Open a PR if any official page changed (never merges by itself)
+        if: always()
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: price-snapshots
+          add-paths: sources/snapshots/*
+          commit-message: 'snapshots: official pricing pages changed'
+          title: 'Official pricing pages changed: review before updating prices'
+          body: |
+            The daily job found changes in the official pricing pages (see the diff).
+            Review the diff, then update `data/prices.json` (values + `verified_on`) in the same PR. Do not merge snapshots alone as a price update.
+      - name: Open an issue if a page could not be read
+        if: failure()
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh issue create --title "Price snapshot failed $(date -u +%F)" --body "One or more official pricing pages could not be read. See run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Published prices stay at their last verified values."

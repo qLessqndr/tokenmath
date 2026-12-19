@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import { SITE_NAME } from '../site.js';
+interface Props { title: string; description: string; noindex?: boolean; jsonld?: object[]; bare?: boolean }
+const { title, description, noindex = false, jsonld = [], bare = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content={SITE_NAME} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta name="twitter:card" content="summary" />
+  {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+  <!-- Cloudflare Web Analytics (cookieless): paste the snippet here once enabled. -->
+</head>
+<body>
+  {!bare && (
+    <header class="site"><div class="wrap"><a class="brand" href="/">{SITE_NAME}</a></div></header>
+  )}
+  <main class="wrap"><slot /></main>
+  {!bare && (
+    <footer class="site"><div class="wrap">
+      <a href="/pricing/">Pricing data</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+      <p>Free tools. Calculations run in your browser. No cookies.</p>
+    </div></footer>
+  )}
+</body>
+</html>

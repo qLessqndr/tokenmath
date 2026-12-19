@@ -1,0 +1,61 @@
+---
+import Base from './Base.astro';
+import Cta from '../components/Cta.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { SITE_NAME } from '../site.js';
+interface Props {
+  seoTitle: string; h1: string; description: string; lead: string; toolName: string;
+  updated: string; sources: { label: string; url: string }[]; faq: { q: string; a: string }[]; related: { href: string; label: string }[];
+  disclaimer?: string; cta?: { href?: string; text?: string; affiliate?: boolean };
+}
+const p = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const embedUrl = new URL(`/embed${Astro.url.pathname}`, Astro.site).href;
+const snippet = `<iframe src="${embedUrl}" width="100%" height="640" style="border:0;max-width:720px" loading="lazy" title="${p.toolName}"></iframe>\n<p><a href="${url}">${p.toolName}</a> by ${SITE_NAME}</p>`;
+const jsonld = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: p.toolName, url, description: p.description,
+    applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', inLanguage: 'en',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: SITE_NAME, item: new URL('/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: p.toolName, item: url } ] },
+];
+const updated = new Date(p.updated + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+<Base title={p.seoTitle} description={p.description} jsonld={jsonld}>
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> › {p.toolName}</nav>
+  <h1>{p.h1}</h1>
+  <p class="lead">{p.lead}</p>
+  <slot name="tool" />
+  <AdSlot />
+  <h2>How the calculation works</h2>
+  <slot name="explain" />
+  <h2>Worked example</h2>
+  <slot name="example" />
+  <h2>FAQ</h2>
+  {p.faq.map((f) => (<><h3>{f.q}</h3><p set:html={f.a} /></>))}
+  <h2>Sources</h2>
+  <ul>{p.sources.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}</ul>
+  <p class="note">Page updated {updated}. Each price shows its own verification date.</p>
+  {p.disclaimer && <p class="note"><strong>Note:</strong> {p.disclaimer}</p>}
+  <Cta {...p.cta} />
+  <section class="box">
+    <h2 style="margin-top:0">Embed this tool</h2>
+    <p class="note">Free to use on your site or docs. Copy this code:</p>
+    <textarea id="embed-code" rows="4" readonly aria-label="Embed code">{snippet}</textarea>
+    <button type="button" id="copy-embed">Copy code</button>
+  </section>
+  {p.related.length > 0 && (<>
+    <h2>Related tools</h2>
+    <ul class="tools">{p.related.map((r) => <li><a href={r.href}>{r.label}</a></li>)}</ul>
+  </>)}
+</Base>
+<script>
+  const btn = document.getElementById('copy-embed');
+  const ta = document.getElementById('embed-code') as HTMLTextAreaElement | null;
+  btn?.addEventListener('click', async () => {
+    if (!ta) return;
+    try { await navigator.clipboard.writeText(ta.value); } catch { ta.select(); document.execCommand('copy'); }
+    btn.textContent = 'Copied ✓';
+  });
+</script>

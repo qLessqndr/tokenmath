@@ -1,0 +1,65 @@
+---
+import { publishedModels, providers, previewMode } from '../lib/prices.js';
+const models = publishedModels();
+const batch = Object.fromEntries(Object.entries(providers).map(([k, p]) => [k, previewMode || p.batch_status === 'verified' ? p.batch_discount : null]));
+---
+{previewMode && <p class="unverified"><strong>Preview:</strong> prices below are unverified candidates and will not be published until checked on the official pages.</p>}
+<form class="tool" id="cc-form" novalidate>
+  <div class="grid">
+    <label>Input tokens<small>per request</small><input id="cc-in" inputmode="numeric" value="2000" /></label>
+    <label>Output tokens<small>incl. reasoning</small><input id="cc-out" inputmode="numeric" value="500" /></label>
+    <label>Requests/day<small>&nbsp;</small><input id="cc-rpd" inputmode="numeric" value="1000" /></label>
+    <label>Cached input %<small>from prompt cache</small><input id="cc-cache" inputmode="numeric" value="0" /></label>
+  </div>
+  <div class="result" id="cc-out-box" aria-live="polite"></div>
+  <label style="margin-top:.6rem;display:flex;gap:.5rem;align-items:center;font-weight:400"><input type="checkbox" id="cc-batch" style="width:auto;margin:0" /> Use batch API (async, where offered)</label>
+  <details><summary>Estimate tokens from text</summary>
+    <textarea id="cc-text" rows="3" aria-label="Text to estimate"></textarea>
+    <p class="note" id="cc-est">Paste a prompt: we estimate ~4 characters per token (English). Tokenizers differ by model.</p>
+    <button type="button" id="cc-use">Use as input tokens</button>
+  </details>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Model</th><th class="num">Per request</th><th class="num">Per month</th><th>Verified</th></tr></thead>
+    <tbody id="cc-table"></tbody>
+  </table></div>
+</form>
+<script type="application/json" id="cc-data" set:html={JSON.stringify({ models, batch })} />
+<script>
+  import { compare, estimateTokens } from '../lib/cost.js';
+  const { models, batch } = JSON.parse(document.getElementById('cc-data')!.textContent!);
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const n = (id: string) => { const s = $(id).value.trim().replace(/[,_\s]/g, ''); return s === '' ? NaN : Number(s); };
+  const usd = (x: number) => x === 0 ? '$0' : x < 1 ? '$' + Number(x.toPrecision(3)) : x.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: x < 100 ? 2 : 0 });
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+
+  function render() {
+    const box = $('cc-out-box'), tbody = $('cc-table');
+    tbody.innerHTML = ''; box.className = 'result';
+    if (!models.length) { box.innerHTML = 'No verified prices yet: we publish a price only after checking it on the provider\'s official pricing page.'; return; }
+    const inputTokens = n('cc-in'), outputTokens = n('cc-out'), rpd = n('cc-rpd'), cache = n('cc-cache');
+    if ([inputTokens, outputTokens, rpd, cache].some(Number.isNaN) || inputTokens < 0 || outputTokens < 0 || rpd < 0 || cache < 0 || cache > 100) {
+      box.innerHTML = '<span class="err">Enter non-negative numbers (cached share 0–100%).</span>'; return;
+    }
+    const useBatch = $('cc-batch').checked;
+    const rows = models.map((m: any) => {
+      const mult = useBatch && batch[m.provider] ? batch[m.provider] : 1;
+      const [r] = compare([m], { inputTokens, outputTokens, cachedShare: cache / 100, batchMultiplier: mult }, rpd);
+      return r ? { ...r, batchApplied: mult !== 1 } : null;
+    }).filter(Boolean).sort((a: any, b: any) => a.perRequest - b.perRequest);
+    if (!rows.length) { box.innerHTML = 'No model has a context window large enough for this request.'; return; }
+    const best = rows[0], worst = rows[rows.length - 1];
+    const ties = rows.filter((r: any) => r !== best && Math.abs(r.perRequest - best.perRequest) < 1e-12).map((r: any) => esc(r.model.name));
+    box.innerHTML = `<div class="big">${esc(best.model.name)}: ${usd(best.monthly)}/month</div>${ties.length ? `Tied with ${ties.join(', ')}. ` : ''}Cheapest for this workload (${usd(best.perRequest)} per request). The most expensive here, ${esc(worst.model.name)}, costs ${usd(worst.monthly)}/month.`;
+    for (const r of rows) {
+      const tr = document.createElement('tr');
+      const v = r.model.verified_on ? esc(r.model.verified_on) : 'unverified';
+      tr.innerHTML = `<td>${esc(r.model.name)}<br><small class="note">${esc(r.model.providerName)}${r.batchApplied ? ' · batch' : ''}</small></td><td class="num">${usd(r.perRequest)}</td><td class="num">${usd(r.monthly)}</td><td><a href="${esc(r.model.source_url)}" rel="noopener">${v}</a></td>`;
+      tbody.appendChild(tr);
+    }
+  }
+  $('cc-form').addEventListener('input', render);
+  $('cc-form').addEventListener('submit', (e) => e.preventDefault());
+  $('cc-text').addEventListener('input', () => { $('cc-est').textContent = `≈ ${estimateTokens($('cc-text').value).toLocaleString('en-US')} tokens (estimate: ~4 characters per token).`; });
+  $('cc-use').addEventListener('click', () => { $('cc-in').value = String(estimateTokens($('cc-text').value)); render(); });
+  render();
+</script>

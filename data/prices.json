@@ -1,0 +1,22 @@
+{
+  "_readme": "USD per 1M tokens. Only entries with status 'verified' are published. A price becomes verified only after reading it on the provider's official pricing page (source_url) — record the date in verified_on. 'candidate' values come from search snapshots of the official page cross-checked with LiteLLM's community file and MUST NOT be published.",
+  "providers": {
+    "anthropic": { "name": "Anthropic", "source_url": "https://platform.claude.com/docs/en/about-claude/pricing", "batch_discount": 0.5, "batch_status": "candidate" },
+    "openai": { "name": "OpenAI", "source_url": "https://developers.openai.com/api/docs/pricing", "batch_discount": 0.5, "batch_status": "candidate" },
+    "google": { "name": "Google", "source_url": "https://ai.google.dev/gemini-api/docs/pricing", "batch_discount": 0.5, "batch_status": "candidate" }
+  },
+  "models": [
+    { "provider": "anthropic", "id": "claude-fable-5-2", "name": "Claude Fable 5.2", "input": 8, "cached_input": null, "output": 40, "context": 1000000, "status": "candidate", "verified_on": null },
+    { "provider": "anthropic", "id": "claude-opus-5-5", "name": "Claude Opus 5.5", "input": 4, "cached_input": null, "output": 20, "context": 1000000, "status": "candidate", "verified_on": null },
+    { "provider": "anthropic", "id": "claude-sonnet-5-5", "name": "Claude Sonnet 5.5", "input": 2, "cached_input": null, "output": 10, "context": 1000000, "status": "candidate", "verified_on": null },
+    { "provider": "anthropic", "id": "claude-haiku-5-5", "name": "Claude Haiku 5.5", "input": 0.1, "cached_input": null, "output": 0.5, "context": 1000000,
+      "long": { "threshold": 100000, "input": 0.5, "cached_input": null, "output": 2.5 }, "status": "candidate", "verified_on": null },
+    { "provider": "openai", "id": "gpt-6-astra", "name": "GPT-6 Astra", "input": 10, "cached_input": 1, "output": 50, "context": 922000, "status": "candidate", "verified_on": null },
+    { "provider": "openai", "id": "gpt-6.1-sol", "name": "GPT-6.1 Sol", "input": 2, "cached_input": 0.1, "output": 10, "context": 922000, "status": "candidate", "verified_on": null },
+    { "provider": "openai", "id": "gpt-6.1-terra", "name": "GPT-6.1 Terra", "input": 1, "cached_input": 0.05, "output": 5, "context": 922000, "status": "candidate", "verified_on": null },
+    { "provider": "openai", "id": "gpt-6-luna", "name": "GPT-6 Luna", "input": 0.1, "cached_input": 0.01, "output": 0.5, "context": 922000, "status": "candidate", "verified_on": null },
+    { "provider": "google", "id": "gemini-3.1-pro-preview", "name": "Gemini 3.1 Pro (preview)", "input": 2, "cached_input": 0.2, "output": 12, "context": 1048576,
+      "long": { "threshold": 200000, "input": 4, "cached_input": 0.4, "output": 18 }, "status": "candidate", "verified_on": null },
+    { "provider": "google", "id": "gemini-3-flash-preview", "name": "Gemini 3 Flash (preview)", "input": 0.5, "cached_input": 0.05, "output": 3, "context": 1048576, "status": "candidate", "verified_on": null }
+  ]
+}

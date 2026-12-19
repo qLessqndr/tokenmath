@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import { publishedModels, providers, previewMode } from '../../lib/prices.js';
+const models = publishedModels();
+const f = (x: number | null | undefined) => (x == null ? '—' : '$' + x.toLocaleString('en-US', { maximumFractionDigits: 3 }));
+---
+<Base title="AI API pricing per 1M tokens, with official sources | tokenmath" description="Input, cached input and output prices for GPT, Claude and Gemini APIs. Each price links to the provider's official pricing page with the date we verified it.">
+  <h1>AI API pricing, with official sources</h1>
+  <p class="lead">USD per 1 million tokens. We publish a price only after reading it on the provider's official page; the date shows when.</p>
+  {previewMode && <p class="unverified"><strong>Preview:</strong> unverified candidate values, not for publication.</p>}
+  {models.length === 0 ? <p class="empty">No verified prices yet.</p> : (
+    <div class="tablewrap"><table>
+      <thead><tr><th>Model</th><th class="num">Input</th><th class="num">Cached input</th><th class="num">Output</th><th>Verified</th></tr></thead>
+      <tbody>{models.map((m) => (<tr>
+        <td>{m.name}<br /><small class="note">{m.providerName}{m.long && ` · above ${m.long.threshold.toLocaleString('en-US')} prompt tokens: ${f(m.long.input)} / ${f(m.long.output)}`}</small></td>
+        <td class="num">{f(m.input)}</td><td class="num">{f(m.cached_input)}</td><td class="num">{f(m.output)}</td>
+        <td><a href={m.source_url} rel="noopener">{m.verified_on ?? 'unverified'}</a></td></tr>))}</tbody>
+    </table></div>)}
+  <h2>Official sources we check</h2>
+  <ul>{Object.values(providers).map((p) => <li><a href={p.source_url} rel="noopener">{p.name}</a></li>)}</ul>
+  <p>Use these prices in the <a href="/llm-api-cost-calculator/">LLM API cost calculator</a>.</p>
+</Base>

@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="About | tokenmath" description="Who runs tokenmath and how prices are verified.">
+  <h1>About tokenmath</h1>
+  <p>tokenmath is an independent project by Ale, who works in data science. <!-- TODO Ale: 2–3 lines about you (optional but builds trust). --></p>
+  <h2>How we verify prices</h2>
+  <ul>
+    <li>Every day an automated job downloads the providers' official pricing pages and saves a snapshot.</li>
+    <li>When a page changes, the change is reviewed before any number on the site is updated. Nothing is published automatically.</li>
+    <li>Each price shows the date it was last verified and links to its source.</li>
+    <li>The calculators are open about their formulas and tested with automated tests before every release.</li>
+  </ul>
+  <p>Found a wrong number? <!-- TODO Ale: contact email --> Let us know.</p>
+</Base>
