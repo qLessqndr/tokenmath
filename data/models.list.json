@@ -1,0 +1,23 @@
+{
+  "_readme": "Open-weight models shown in the VRAM calculator. Specs are fetched from Hugging Face by scripts/fetch-models.mjs; never typed by hand.",
+  "models": [
+    { "id": "Qwen/Qwen3-0.6B", "name": "Qwen3 0.6B" },
+    { "id": "Qwen/Qwen3-4B-Instruct-2507", "name": "Qwen3 4B Instruct 2507" },
+    { "id": "Qwen/Qwen3-8B", "name": "Qwen3 8B" },
+    { "id": "Qwen/Qwen3-14B", "name": "Qwen3 14B" },
+    { "id": "Qwen/Qwen3-32B", "name": "Qwen3 32B" },
+    { "id": "Qwen/Qwen3-Coder-30B-A3B-Instruct", "name": "Qwen3 Coder 30B-A3B" },
+    { "id": "Qwen/Qwen2.5-7B-Instruct", "name": "Qwen2.5 7B Instruct" },
+    { "id": "openai/gpt-oss-20b", "name": "gpt-oss 20B" },
+    { "id": "openai/gpt-oss-120b", "name": "gpt-oss 120B" },
+    { "id": "zai-org/GLM-4.7-Flash", "name": "GLM-4.7 Flash" },
+    { "id": "zai-org/GLM-4.5-Air", "name": "GLM-4.5 Air" },
+    { "id": "mistralai/Mistral-7B-Instruct-v0.2", "name": "Mistral 7B Instruct v0.2" },
+    { "id": "microsoft/phi-4", "name": "Phi-4 (14B)" },
+    { "id": "microsoft/Phi-4-mini-instruct", "name": "Phi-4 mini" },
+    { "id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B", "name": "DeepSeek R1 Distill Qwen 32B" },
+    { "id": "deepseek-ai/DeepSeek-V3.2", "name": "DeepSeek V3.2" },
+    { "id": "moonshotai/Kimi-K2-Instruct", "name": "Kimi K2 Instruct" },
+    { "id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16", "name": "Nemotron 3 Super 120B-A12B" }
+  ]
+}

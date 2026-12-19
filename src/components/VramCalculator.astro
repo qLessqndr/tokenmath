@@ -1,0 +1,69 @@
+---
+import data from '../../data/models.json';
+import { PRECISIONS } from '../lib/vram.js';
+const models = [...data.models].sort((a, b) => a.params - b.params);
+const defaultId = models.find((m) => m.id === 'Qwen/Qwen3-8B')?.id ?? models[0].id;
+---
+<form class="tool" id="vr-form" novalidate>
+  <label>Model<small>open-weight models, specs read from Hugging Face</small>
+    <select id="vr-model">
+      {models.map((m) => <option value={m.id} selected={m.id === defaultId}>{m.name} ({(m.params / 1e9).toFixed(1)}B{m.moe ? ', MoE' : ''})</option>)}
+    </select></label>
+  <div class="grid" style="margin-top:.6rem">
+    <label>Weights precision<select id="vr-prec">
+      {Object.entries(PRECISIONS).map(([k, p]) => <option value={k}>{p.label}</option>)}
+    </select></label>
+    <label>Context length<small>tokens per sequence</small><input id="vr-ctx" inputmode="numeric" value="8192" /></label>
+  </div>
+  <div class="result" id="vr-out" aria-live="polite"></div>
+  <details><summary>Advanced: KV cache precision, parallel requests, overhead</summary>
+    <div class="grid" style="margin-top:.6rem">
+      <label>KV cache precision<select id="vr-kv"><option value="2">FP16 / BF16</option><option value="1">FP8 / 8-bit</option></select></label>
+      <label>Parallel sequences<small>concurrent requests or batch size</small><input id="vr-seq" inputmode="numeric" value="1" /></label>
+      <label>Runtime overhead %<small>activations, CUDA context, buffers (assumption)</small><input id="vr-ovh" inputmode="numeric" value="10" /></label>
+    </div>
+  </details>
+  <div class="tablewrap" style="margin-top:.75rem"><table>
+    <thead><tr><th>GPU memory</th><th>Fits?</th><th class="num">Max context</th></tr></thead>
+    <tbody id="vr-table"></tbody>
+  </table></div>
+  <p class="note" id="vr-src"></p>
+</form>
+<script type="application/json" id="vr-data" set:html={JSON.stringify(models)} />
+<script>
+  import { vramEstimate, maxContextFor, GiB } from '../lib/vram.js';
+  const models = JSON.parse(document.getElementById('vr-data')!.textContent!);
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const n = (id: string) => { const s = $(id).value.trim().replace(/[,_\s]/g, ''); return s === '' ? NaN : Number(s); };
+  const gb = (b: number) => (b / GiB).toLocaleString('en-US', { maximumFractionDigits: b / GiB < 10 ? 1 : 0 });
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const SIZES = [8, 12, 16, 24, 32, 48, 80, 96, 141, 192];
+
+  function render() {
+    const m = models.find((x: any) => x.id === $('vr-model').value);
+    const out = $('vr-out'), tbody = $('vr-table');
+    out.className = 'result'; tbody.innerHTML = '';
+    const context = n('vr-ctx'), sequences = n('vr-seq'), overheadPct = n('vr-ovh');
+    if ([context, sequences, overheadPct].some(Number.isNaN) || context < 0 || sequences < 1 || overheadPct < 0 || overheadPct > 100) {
+      out.innerHTML = '<span class="err">Enter a context ≥ 0, sequences ≥ 1 and overhead 0–100%.</span>'; return;
+    }
+    const opts = { precision: $('vr-prec').value, context, kvBytes: Number($('vr-kv').value), sequences, overheadPct };
+    const e = vramEstimate(m, opts);
+    const over = m.max_context && context > m.max_context ? `<br><span class="err">Above this model's configured context (${m.max_context.toLocaleString('en-US')} tokens).</span>` : '';
+    const multi = e.total > SIZES[SIZES.length - 1] * GiB ? ' More than any single GPU listed: you need several GPUs (memory adds up across them) or a lower precision.' : '';
+    out.innerHTML = `<div class="big">≈ ${gb(e.total)} GB of GPU memory</div>Weights ${gb(e.weights)} GB + KV cache ${gb(e.kv)} GB + overhead ${gb(e.overhead)} GB.${m.moe ? ' Mixture-of-experts: all experts must be loaded, even though only some are active per token.' : ''}${multi}${over}`;
+    for (const s of SIZES) {
+      const fits = e.total <= s * GiB;
+      const max = maxContextFor(m, s, { ...opts });
+      const cap = m.max_context ? Math.min(max, m.max_context) : max;
+      const tr = document.createElement('tr');
+      if (fits) tr.className = 'hit';
+      tr.innerHTML = `<td>${s} GB</td><td>${fits ? 'Yes' : 'No'}</td><td class="num">${max === 0 ? 'too small for the weights' : cap.toLocaleString('en-US') + (cap < max ? ' (model max)' : ' tokens')}</td>`;
+      tbody.appendChild(tr);
+    }
+    $('vr-src').innerHTML = `Specs: <a href="${esc(m.config_url)}" rel="noopener">${esc(m.id)} config.json</a> and safetensors metadata, read ${esc(m.fetched_on)}. 1 GB = 1024³ bytes.`;
+  }
+  $('vr-form').addEventListener('input', render);
+  $('vr-form').addEventListener('submit', (e) => e.preventDefault());
+  render();
+</script>

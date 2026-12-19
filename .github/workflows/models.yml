@@ -1,0 +1,27 @@
+name: model-specs
+on:
+  schedule: [{ cron: '41 5 * * 1' }]
+  workflow_dispatch:
+permissions: { contents: write, pull-requests: write }
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Read model specs from Hugging Face
+        run: node scripts/fetch-models.mjs
+      - name: Check the calculator still works with the new data
+        run: npm run ci
+      - name: Open a PR if specs changed (never merges by itself)
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: model-specs
+          add-paths: data/models.json
+          commit-message: 'data: refresh model specs from Hugging Face'
+          title: 'Model specs changed on Hugging Face: review'
+          body: |
+            Weekly refresh of `data/models.json` from each model's config.json and safetensors metadata.
+            Note: `fetched_on` changes every run, so check whether any real field changed before merging.

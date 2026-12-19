@@ -1,0 +1,44 @@
+---
+import ToolPage from '../../layouts/ToolPage.astro';
+import VramCalculator from '../../components/VramCalculator.astro';
+import data from '../../../data/models.json';
+const faq = [
+  { q: 'How much VRAM do I need to run an LLM?',
+    a: 'Roughly: the weights (parameters × bytes per weight at your precision), plus the KV cache, which grows with context length and the number of parallel requests, plus some runtime overhead. Pick a model above to get the number for your setup.' },
+  { q: 'Why does a longer context need so much more memory?',
+    a: 'Every token in the context keeps a key and a value vector in every attention layer. For a model like Qwen3 8B that is 144 KiB per token at 16-bit, so 32,768 tokens add 4.5 GB on top of the weights.' },
+  { q: 'Does a 4-bit quantized model need a quarter of the memory?',
+    a: 'A bit more than a quarter: 4-bit formats also store scaling factors. In llama.cpp\'s Q4_0 format every 32 weights take 18 bytes, which is 4.5 bits per weight. Real GGUF files often keep some layers at higher precision, so their size can be larger.' },
+  { q: 'Mixture-of-experts models only use a few billion parameters per token. Do they need less VRAM?',
+    a: 'Not for the weights: all experts must be in memory (or offloaded, which is much slower), so memory follows the total parameter count. The small active count makes them faster, not smaller.' },
+  { q: 'What if the model doesn\'t fit?',
+    a: 'Use a lower precision, a shorter context, an 8-bit KV cache, fewer parallel requests, or a bigger GPU. Some runtimes can offload layers to system RAM, which fits more but runs much slower.' },
+];
+const sources = [
+  { label: 'Model specs: each model\'s config.json and safetensors metadata on Hugging Face (linked under the calculator)', url: 'https://huggingface.co/docs/hub/api' },
+  { label: 'llama.cpp ggml-common.h: Q4_0 and Q8_0 block layouts (18 and 34 bytes per 32 weights)', url: 'https://github.com/ggml-org/llama.cpp/blob/master/ggml/src/ggml-common.h' },
+];
+---
+<ToolPage
+  seoTitle="LLM VRAM Calculator: how much GPU memory to run a model"
+  h1="LLM VRAM calculator"
+  description="How much GPU memory does an LLM need? Weights, KV cache and overhead for Qwen, gpt-oss, GLM, Mistral, Phi and more, computed from each model's own config. Free, in your browser."
+  lead="Pick a model, precision and context: see the GPU memory you need and the longest context that fits on common GPU sizes."
+  toolName="LLM VRAM calculator"
+  updated={data.fetched_on}
+  {faq} {sources}
+  related={[{ href: '/llm-api-cost-calculator/', label: 'LLM API cost calculator' }, { href: '/pricing/', label: 'AI API pricing table' }]}
+  disclaimer="estimates. Real usage depends on the inference engine, its memory allocator and settings (e.g. vLLM pre-allocates most of the GPU by default). The overhead percentage is an assumption you can change."
+>
+  <VramCalculator slot="tool" />
+  <Fragment slot="explain">
+    <p>Three parts, computed from the model's own <code>config.json</code>:</p>
+    <p class="formula">weights = parameters × bytes per weight<br />KV cache = 2 × KV heads × head dim × bytes × layers × context × sequences<br />total = weights + KV cache + overhead</p>
+    <p>Models with sliding-window layers only keep the last <em>window</em> tokens in those layers. Models with multi-head latent attention (MLA) cache one compressed vector per token per layer, as engines with MLA support do. Models with recurrent or hybrid layers are left out until we can size them exactly.</p>
+  </Fragment>
+  <Fragment slot="example">
+    <p><strong>Qwen3 8B</strong> (36 layers, 8 KV heads, head dim 128) at <strong>BF16</strong> with a <strong>32,768-token</strong> context:</p>
+    <p class="formula">weights = 8.19B × 2 bytes = 15.3 GB<br />KV = 2 × 8 × 128 × 2 bytes × 36 layers = 147,456 bytes/token × 32,768 = 4.5 GB<br />overhead 10% of weights = 1.5 GB → total ≈ 21 GB</p>
+    <p>It fits a 24 GB card. At Q4_0 the weights drop to about 4.3 GB, and the same context needs about 9.2 GB.</p>
+  </Fragment>
+</ToolPage>
