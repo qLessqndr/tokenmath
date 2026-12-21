@@ -1,5 +1,5 @@
 {
-  "fetched_on": "2026-12-19",
+  "fetched_on": "2026-12-21",
   "models": [
     {
       "id": "Qwen/Qwen3-0.6B",
@@ -20,7 +20,7 @@
       "full_layers": 28,
       "sliding_layers": 0,
       "sliding_window": null,
-      "fetched_on": "2026-12-19"
+      "fetched_on": "2026-12-21"
     },
     {
       "id": "Qwen/Qwen3-4B-Instruct-2507",
@@ -41,7 +41,7 @@
       "full_layers": 36,
       "sliding_layers": 0,
       "sliding_window": null,
-      "fetched_on": "2026-12-19"
+      "fetched_on": "2026-12-21"
     },
     {
       "id": "Qwen/Qwen3-8B",
@@ -62,7 +62,7 @@
       "full_layers": 36,
       "sliding_layers": 0,
       "sliding_window": null,
-      "fetched_on": "2026-12-19"
+      "fetched_on": "2026-12-21"
     },
     {
       "id": "Qwen/Qwen3-14B",
@@ -83,7 +83,7 @@
       "full_layers": 40,
       "sliding_layers": 0,
       "sliding_window": null,
-      "fetched_on": "2026-12-19"
+      "fetched_on": "2026-12-21"
     },
     {
       "id": "Qwen/Qwen3-32B",
@@ -104,7 +104,7 @@
       "full_layers": 64,
       "sliding_layers": 0,
       "sliding_window": null,
-      "fetched_on": "2026-12-19"
+      "fetched_on": "2026-12-21"
     },
     {
       "id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
@@ -125,7 +125,7 @@
       "full_layers": 48,
       "sliding_layers": 0,
       "sliding_window": null,
-      "fetched_on": "2026-12-19"
+      "fetched_on": "2026-12-21"
     },
     {
       "id": "Qwen/Qwen2.5-7B-Instruct",
@@ -146,7 +146,7 @@
       "full_layers": 28,
       "sliding_layers": 0,
       "sliding_window": null,
-      "fetched_on": "2026-12-19"
+      "fetched_on": "2026-12-21"
     },
     {
       "id": "openai/gpt-oss-20b",
@@ -168,7 +168,7 @@
       "full_layers": 12,
       "sliding_layers": 12,
       "sliding_window": 128,
-      "fetched_on": "2026-12-19"
+      "fetched_on": "2026-12-21"
     },
     {
       "id": "openai/gpt-oss-120b",
@@ -190,7 +190,7 @@
       "full_layers": 18,
       "sliding_layers": 18,
       "sliding_window": 128,
-      "fetched_on": "2026-12-19"
+      "fetched_on": "2026-12-21"
     },
     {
       "id": "zai-org/GLM-4.7-Flash",
@@ -208,7 +208,7 @@
       "attention": "mla",
       "layers": 47,
       "mla_dim": 576,
-      "fetched_on": "2026-12-19"
+      "fetched_on": "2026-12-21"
     },
     {
       "id": "zai-org/GLM-4.5-Air",
@@ -230,7 +230,7 @@
       "full_layers": 46,
       "sliding_layers": 0,
       "sliding_window": null,
-      "fetched_on": "2026-12-19"
+      "fetched_on": "2026-12-21"
     },
     {
       "id": "mistralai/Mistral-7B-Instruct-v0.2",
@@ -251,7 +251,7 @@
       "full_layers": 32,
       "sliding_layers": 0,
       "sliding_window": null,
-      "fetched_on": "2026-12-19"
+      "fetched_on": "2026-12-21"
     },
     {
       "id": "microsoft/phi-4",
@@ -272,7 +272,7 @@
       "full_layers": 40,
       "sliding_layers": 0,
       "sliding_window": null,
-      "fetched_on": "2026-12-19"
+      "fetched_on": "2026-12-21"
     },
     {
       "id": "microsoft/Phi-4-mini-instruct",
@@ -293,7 +293,7 @@
       "full_layers": 32,
       "sliding_layers": 0,
       "sliding_window": null,
-      "fetched_on": "2026-12-19"
+      "fetched_on": "2026-12-21"
     },
     {
       "id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
@@ -314,7 +314,7 @@
       "full_layers": 64,
       "sliding_layers": 0,
       "sliding_window": null,
-      "fetched_on": "2026-12-19"
+      "fetched_on": "2026-12-21"
     },
     {
       "id": "moonshotai/Kimi-K2-Instruct",
@@ -333,7 +333,7 @@
       "attention": "mla",
       "layers": 61,
       "mla_dim": 576,
-      "fetched_on": "2026-12-19"
+      "fetched_on": "2026-12-21"
     }
   ],
   "skipped": [
