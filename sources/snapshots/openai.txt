@@ -1,983 +1,708 @@
-For the complete documentation index, see llms.txt. Markdown versions of documentation pages are available by appending
-.md to the page URL.
-ChatGPT API Dashboard
-Try ChatGPT
-Language
-Loading languages…
-ThemeTheme
-Home
-API Overview
-Get started with the OpenAI API
-Models
-Explore models and compare capabilities
-Agents
-Build persistent agents on hosted infrastructure
-Tools
-Connect models to tools and data
-Audio & voice
-Build speech and realtime voice experiences
-Production
-Deploy and scale your API integrations
-Training
-Build practical skills with guided API training
-API reference
-Explore endpoints, parameters, and responses
-ChatGPT Plugins
-Extend ChatGPT and Codex
-Sign in with ChatGPT
-Apps powered by your user's ChatGPT plan
-Commerce
-Build commerce flows in ChatGPT
-Agent Access
-Allow verified ChatGPT browser visits to your website
-Ads
-Publish and measure ads in ChatGPT
-Workspace Agents
-Trigger published ChatGPT workspace agents
-ChatGPT + Codex user docs
-Guides and product docs for ChatGPT and Codex
-Use cases
-Example workflows and tasks teams can take on with ChatGPT or Codex
-Docs
-Use cases
-Training
-Resources
-Resources Showcase
-Demo apps to get inspired
-Blog
-Learnings and experiences from developers
-Cookbook
-Notebook examples for building with OpenAI models
-API playground
-Try the APIs and explore the code behind each example
-Learn
-Docs, videos, and demo apps for building with OpenAI
-Community
-Programs, meetups, and support for builders
-Overview Models Agents Tools Audio & voice Production Training API reference
-Search the API docs
-Search docs
-Suggested
-responses createreasoning_effortrealtimeprompt caching
-Primary navigation Home API ChatGPT Docs Use cases Training Resources Resources
-Search docs
-Suggested
-responses createreasoning_effortrealtimeprompt caching
-Overview Models Agents Tools Audio & voice Production Training API reference
-DocsModels
-Home
-Get started
-Quickstart
-Using GPT-6.3
-Key concepts
-API credits for ChatGPT subscribers
-Core concepts
-Responses API
-Decisions API
-Conversation state
-Background mode
-Streaming
-WebSocket mode
-Mid-turn steering
-Persistent reasoning
-Multi-agent
-Webhooks
-File inputs
-Audio understanding
-Video understanding
-Compaction
-Counting tokens
-SDKs and CLI
-OpenAI SDK
-OpenAI CLI
-Cloud providers
-Amazon Bedrock
-Google Cloud
-Resources
-Changelog
-Tokenizer
-Deprecations
-Supported countries
-OpenAI Crawlers
-Terms and policies
-Legacy APIs
-Migrate from Agent Builder
-Migrate from Evals
-Assistants API Migration guide
-Model catalog
-Choose a model
-Pricing
-Model selection
-Text and code
-Text generation
-Code generation
-Structured output
-Prompting
-Overview
-Prompt engineering
-Citation formatting
-Migration guide
-Prompt generation
-Frontend prompting
-Reasoning
-Reasoning models
-Reasoning best practices
-Images
-Images and vision Image input cost calculator
-Image generation Overview
-Image prompting
-Realtime and audio
-Audio and speech
-Getting started
-Voice agents
-Specialized models
-Embeddings
-Moderation
-CSAM classifier
-Overview
-Agents API
-Overview
-Quickstart
-Architecture
-Configuring Agents
-Prebuilt agents Code review agent
-CI diagnosis agent
-Security review agent
-Sessions Run and continue sessions
-Events and items
-Outcomes
-Memory and history
-Manage sessions
-Scheduled automations
-Automatic review
-Webhooks
-Environments and sandboxes OpenAI-hosted sandboxes
-Self-hosted sandboxes
-Sandbox lifecycle
-Pre-warm sandboxes
-Sandbox security
-Files and artifacts
-Tools and integrations Web search
-Computer use
-Functions
-MCP connections
-Plugins
-Vaults
-Multi-agent
-Observability and usage
-Tracing
-Errors and recovery
-API reference
-Bedrock Managed Agents
-Agents SDK
-Overview
-Quickstart
-Agent definitions
-Models and providers
-Running agents
-Sandbox agents
-Orchestration
-Guardrails
-Results and state
-Integrations and observability
-Evaluate agent workflows
-ChatKit
-Overview
-Server setup
-Customize
-Widgets
-Actions
-Overview
-Function calling
-Search and retrieval
-Web search
-File search
-Retrieval
-Connect tools and data
-MCP servers
-Secure MCP Tunnel
-Build tool workflows
-Skills
-Tool search
-Programmatic tool calling
-Async tool calling
-Computer and code
-Shell
-Computer use Integration recipes
-Driver reference
-Apply Patch
-Code interpreter
-Media
-Image generation
-Video understanding
-Overview
-GPT-Live
-Getting started
-Prompting
-Managing sessions
-Delegation and tools
-Migrate to GPT-Live
-Partner integrations
-Realtime API
-Getting started
-Prompting
-Managing conversations
-Voice activity detection
-Tools and MCP
-Build with voice
-Voice agents
-Connect voice to Decisions
-Custom voices
-Cost optimization
-Connections
-WebRTC
-WebRTC with WARP
-WebSockets
-Telephony and SIP
-Server-side controls
-Audio processing
-Audio understanding
-File transcription
-Live transcription
-Live translation
-Text to speech
-Audio in Chat Completions
-Go live
-Production best practices
-API keys and service accounts
-Deployment checklist
-Performance and quality
-Keep the prefix unchanged
-Fast mode
-Ultrafast mode
-Latency optimization
-Predicted Outputs
-Accuracy optimization
-Evaluation
-Evaluation best practices
-Promptfoo
-Cost and throughput
-Cost optimization
-Prompt caching Prompt cache diagnostics
-Batch
-Flex processing
-Reserved Tier
-Safety and governance
-Safety best practices
-Red teaming
-Daybreak
-Safety checks Safety classifiers
-Cybersecurity checks
-Misalignment monitoring
-Enforcement notifications
-Under-18 guidance
-CSAM guidance
-Content provenance
-Your data
-Data residency
-Private Safety Processing
-Permissions
-Infrastructure and access
-Terraform provider Overview
-Projects and access
-Service accounts
-Rate limits and spend
-Model, tool, and data controls
-Import and reconciliation
-Private Link
-IP allowlist
-Organization blocking
-Mutual TLS
-Workload identity federation Federation rules
-X.509 certificates
-Kubernetes
-AWS
-Microsoft Azure
-Google Cloud
-Oracle Cloud Infrastructure
-GitHub Actions
-SPIFFE
-Idira
-IP egress ranges
-Operations
-Health alerts
-Rate limits
-Spend limits
-Admin APIs
-Error codes
-Home
-Training
-Agents API
-GPT-Live
-Decisions API
-Security and Guardrails
-Overview Plugins Sign in with ChatGPT Commerce Agent Access Ads Workspace Agents ChatGPT + Codex user docs Use cases
-DocsOverview
-Home
-Quickstart
-Core concepts
-Plugin architecture
-Skills
-MCP server
-Plan
-Brainstorm use cases
-Define tools
-Build
-Build an MCP server
-Add UI to your MCP server (optional)
-Add events to your MCP server (optional)
-Extensions
-Authenticate users
-Managed authorization
-Build skills
-Package your plugin
-Examples
-Test and publish
-Connect and test your plugin
-Submit and publish
-Submit desktop-only plugins
-Plugin analytics
-Submission error reference
-Conversion specs
-Restaurant reservation spec
-Get Quote spec
-Product checkout spec
-Guides
-UI guidelines
-Optimize Metadata
-Submit a Claude Code plugin
-Widget origin migration
-Security & Privacy
-Troubleshooting
-Resources
-Changelog
-Plugin guidelines
-MCP server review requirements
-Plugin UI reference
-Checkout API reference
-Home
-Quickstart
-Request a client ID
-Identity
-On your website
-In your iOS or Android app
-In your ChatGPT plugin
-Account security notification
-ChatGPT plan usage
-Overview
-UI/UX guidelines
-Registration and sign-in
-Accounts and sessions
-Models and inference
-Codex app-server
-Self-hosted VMs
-Token reference
-Errors and recovery
-Preview limitations
-Home
-Partner Playbook Overview
-Commerce Partner Playbook
-Submit product feeds
-Help ensure cloud browser access
-Accept payments
-Build a plugin
-Integrate Sign in with ChatGPT
-Claim your business
-Product feeds · Reference
-Product feed schema
-Ads Overview
-Measurement
-Measurement Pixel
-Multiple Pixels (Advanced)
-Image Tag
-Conversions API
-Supported Events
-Advertiser API
-Overview
-API Partner Setup
-Campaign Management
-Bidding & Budgets
-Targeting
-Product Feeds
-Upload creative assets
-Hotel Feeds (limited beta)
-Conversion Tracking
-Reporting
-Insights queries
-Troubleshooting
-Account Management
-API Reference
-Introduction
-Authentication
-Home
-Get started
-Trigger workspace agent runs
-Authenticate with Workspace Agent access tokens
-Overview Features Configuration Developers Security Administration Use Cases Resources
-DocsOverview
-Home
-Get started
-Quickstart
-Get started with ChatGPT
-Use ChatGPT for work
-Meet dots
-Import from another agent
-Foundations
-Prompting
-Working with agents
-Model selection
-Personalize ChatGPT
-Skills & Plugins
-Permissions
-Explore
-What's new
-Models
-Pricing
-Glossary
-Available on
-ChatGPT desktop app
-ChatGPT mobile app
-ChatGPT on the web
-Codex CLI
-Codex IDE extension
-Codex Cloud
-Releases
-Changelog
-Feature Maturity
-Open Source
-Overview
-Workflows
-Projects and chats
-Build plugins
-Visualizations
-Scheduled tasks
-Long-running work
-Notifications
-Pets
-Codex Micro
-Capabilities
-Browser
-Computer use
-Skydive
-Voice
-Composer Predictions
-Plugins
-Sign in with ChatGPT
-Web search
-Image generation
-Image inputs
-Appshots
-Browser extension
-Work with files
-Sites
-Overview
-Create a site
-Data and connections
-Publish and share
-Manage a site
-Usage and cost
-dots
-Meet dots
-Getting started
-Messaging
-Tasks and memory
-Computers and apps
-Controls
-ChatGPT Space
-Overview
-Getting started
-Pages
-Work with agents
-Collaboration
-Reference
-Commands
-Slash commands
-Settings
-Troubleshooting
-Overview
-Customization
-Overview
-Memories
-Computer History
-Config file
-Config Basics
-Advanced Config
-Config Reference
-Environment Variables
-Sample Config
-Agent configuration
-AGENTS.md
-Subagents
-Speed
-Rules
-Extend ChatGPT and Codex
-Record & Replay
-MCP
-Linux
-Desktop app
-Windows
-Desktop app
-Windows sandbox
-WSL
-Overview
-Development workflows
-Code review
-Integrated terminal
-Extend and automate
-Build skills
-Site tools (WebMCP)
-Annotations Extensibility
-Hooks
-Environments
-Modes
-Local environments
-Git worktrees
-Dev box
-Codex Cloud
-Cloud environments
-Build with Codex
-Codex SDK
-App Server
-GitHub Action
-Non-interactive mode
-Third-party integrations
-GitHub
-GitLab (Beta)
-Slack
-Linear
-Reference
-CLI customization
-Developer commands
-Developer settings
-Overview
-Permissions
-Profiles
-Sandboxing
-Auto-review
-Agent approvals & security
-Codex Security
-Overview
-Daybreak Defense Factory Setup
-Findings and fixes
-Import scanner findings
-Security Review
-Improving the threat model
-Notifications
-FAQ
-Daybreak Red Team Quickstart
-Codex Security plugin Quickstart
-Run a security scan
-Run a deep scan
-Review code changes
-Use the Security workbench
-Triage a backlog
-Fix findings
-Propose security hardening
-Write vulnerability reports
-Export and track findings
-Changelog
-Codex Security CLI Quickstart
-Run bulk scans
-CI/CD Overview
-GitHub Actions
-GitLab CI/CD
-Reference
-FAQ
-Codex Security SDK
-Cyber safety
-Models & Trusted Access
-Recommended configuration
-Overview
-Getting started
-Admin rollout guide
-Admin plugin
-Feature Configuration
-Dots
-Space
-Sites
-Teams and Team Tasks
-ChatGPT in Slack and Teams
-Workspace connections
-Local computer access for Work Cloud and dots
-Identity and access
-Authentication overview
-Groups and provisioning
-Dynamic groups
-User lifecycle management
-Roles and workspace permissions
-Personal access tokens
-Service accounts
-Configuration
-Windows app and CLI deployment
-NFS home directories
-Manage app updates
-Managed configuration Desktop browser policies
-Self-host configuration
-Codex security cookbook
-Remote connections
-Workspace model availability
-Advanced deployment
-Overview
-Amazon Bedrock
-Google Cloud
-GovCloud deployment
-Connect to a gateway
-Roll out a gateway
-ChatGPT EDU
-Education plans
-Higher education setup
-ChatGPT
-Overview
-Cloud security
-Local security
-Usage and cost
-Admin FAQ
-Collaboration and sharing
-GPTs and sharing
-Plugins and connections
-Plugin controls
-Import and sync plugins from GitHub
-Skill controls
-Migrate custom GPTs to plugins
-Usage and analytics
-Workspace analytics
-Usage Insights
-Analytics API
-Security and compliance
-Governance
-Agent security
-Safety and security in dots
-Prisma AIRS
-HIPAA configuration
-Compliance API and audit events
-Home
-All use cases
-Home
-Videos
-Showcase
-OpenAI Academy
-Online trainings
-Community
-Codex Ambassadors
-Codex for Students
-Codex for Open Source
-Events
-Blog
-Company blog
-Developer blog
-Home
-All use cases
-Collections
-Productivity & Collaboration
-Business Operations
-Data Science
-Web development
-Game development
-Native development
-Production systems
-Security
-Finance
-Sales
-Life Sciences
-Education
-Home
-Courses
-Walkthroughs
-Training by role
-Business users
-Builders
-Admins
-Training by product
-ChatGPT
-Codex
-Dots
-Sites
-API Platform
-Home
-Videos
-Showcase
-OpenAI Academy
-Online trainings
-Community
-Codex Ambassadors
-Codex for Students
-Codex for Open Source
-Events
-Blog
-Company blog
-Developer blog
-Showcase Blog Cookbook API playground Learn Community
-DocsShowcase
-All posts
-Recent
-Building a photorealistic browser game with GPT-6.3 Astra
-Evaluating and tuning GPT-Live conversations with Audio Understanding
-Production monitoring with Codex
-Building security review into your SDLC with Codex Security
-How I stay in the flow with Ultrafast
-Topics
-General
-API
-Apps SDK
-Audio
-Codex
-Life sciences
-Home
-Topics
-Sign-in with ChatGPT
-Agents
-Evals
-Multimodal
-Text
-Guardrails
-Optimization
-ChatGPT
-Codex
-gpt-oss
-Contribute
-Cookbook on GitHub
-Home
-OpenAI Developers plugin
-Docs MCP
-Categories
-Demo apps
-Videos
-Topics
-Agents
-Audio & Voice
-Computer Use
-Codex
-Evals
-gpt-oss
-Fine-tuning
-Image generation
-Scaling
-Tools
-Video generation
-Community
-Programs
-Codex Ambassadors Meet the ambassadors
-Codex for Students
-Student Collective
-Codex for Open Source
-OpenAI for Startups
-Spaces
-Events
-Developer Forum
-Discord
-Reddit
-X
-API Dashboard
-Try ChatGPT
-Ask AI
-Model catalog
-Choose a model
-Pricing
-Model selection
-Text and code
-Text generation
-Code generation
-Structured output
-Prompting
-Overview
-Prompt engineering
-Citation formatting
-Migration guide
-Prompt generation
-Frontend prompting
-Reasoning
-Reasoning models
-Reasoning best practices
-Images
-Images and vision Image input cost calculator
-Image generation Overview
-Image prompting
-Realtime and audio
-Audio and speech
-Getting started
-Voice agents
-Specialized models
-Embeddings
-Moderation
-CSAM classifier
-Copy Page
-Pricing
-Copy Page
+# Pricing
+
+> For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
+
+<a id="astra"></a>
+<a id="latest-models"></a>
+
+
+  
+
+
+<a id="text-tokens"></a>
+    
+
 Flagship models
-For models and service tiers with Long rates, use Short for requests with up to 272,000 input tokens, including cached input. Above 272,000 input tokens, Long rates apply to all input and output tokens in that request.
+
+
+    
+
+
+For models and service tiers with **Long** rates, use **Short** for requests with up to 272,000 input tokens, including cached input. Above 272,000 input tokens, Long rates apply to all input and output tokens in that request.
+
+    
+
+
+  
+
+  
 Speed
-Context length
-ShortLong
-Prices per 1M tokens.
-StandardFastUltrafastBatch/Flex
+
+  
+
+    Prices per 1M tokens.
+
+  
+
 Standard
-| Prompt caching
-|
-Model | Input | Output | Cached input | 30m write | 12h write |
-gpt-6.3-astra | Short $8.00 Long $16.00 | Short $40.00 Long $60.00 | Short $0.40 Long $0.80 | Short $10.00 Long $20.00 | Short $20.00 Long $40.00 |
-gpt-6.2-sol | Short $2.00 Long $4.00 | Short $10.00 Long $15.00 | Short $0.10 Long $0.20 | Short $2.50 Long $5.00 | Short $5.00 Long $10.00 |
-gpt-6.1-terra | Short $1.00 Long $2.00 | Short $5.00 Long $7.50 | Short $0.05 Long $0.10 | Short $1.25 Long $2.50 | Short $2.50 Long $5.00 |
-gpt-6-luna | Short $0.10 Long $0.20 | Short $0.50 Long $0.75 | Short $0.01 Long $0.02 | Short $0.125 Long $0.25 | Short $0.25 Long $0.50 |
-All models
-For GPT‑6.3 Astra, GPT‑6.2 Astra, GPT‑6.2 Sol, GPT‑6.1 Terra, and GPT‑6 Luna, model token rates for eligible background requests are 30% below Standard for the 2‑hour completion window and 40% below Standard for the 8‑hour completion window.
+
+
+      
+### Standard pricing data
+
+| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| gpt-6.3-astra | $8.00 | $40.00 | $0.40 | $10.00 | $20.00 | $16.00 | $60.00 | $0.80 | $20.00 | $40.00 |
+| gpt-6.2-sol | $2.00 | $10.00 | $0.10 | $2.50 | $5.00 | $4.00 | $15.00 | $0.20 | $5.00 | $10.00 |
+| gpt-6.1-terra | $1.00 | $5.00 | $0.05 | $1.25 | $2.50 | $2.00 | $7.50 | $0.10 | $2.50 | $5.00 |
+| gpt-6-luna | $0.10 | $0.50 | $0.01 | $0.125 | $0.25 | $0.20 | $0.75 | $0.02 | $0.25 | $0.50 |
+| gpt-6.2-astra | $8.00 | $40.00 | $0.40 | $10.00 | $20.00 | $16.00 | $60.00 | $0.80 | $20.00 | $40.00 |
+| gpt-6-astra | $10.00 | $50.00 | $1.00 | $12.50 | $25.00 | $20.00 | $75.00 | $2.00 | $25.00 | $50.00 |
+| gpt-6.1-sol | $2.00 | $10.00 | $0.10 | $2.50 | $5.00 | $4.00 | $15.00 | $0.20 | $5.00 | $10.00 |
+| gpt-6-sol | $2.00 | $10.00 | $0.20 | $2.50 | $5.00 | $4.00 | $15.00 | $0.40 | $5.00 | $10.00 |
+| gpt-5.6-sol | $5.00 | $30.00 | $0.50 | $6.25 | $12.50 | $10.00 | $45.00 | $1.00 | $12.50 | $25.00 |
+| gpt-5.6-terra | $2.00 | $12.00 | $0.20 | $2.50 | $5.00 | $4.00 | $18.00 | $0.40 | $5.00 | $10.00 |
+| gpt-5.6-luna | $0.20 | $1.20 | $0.02 | $0.25 | $0.50 | $0.40 | $1.80 | $0.04 | $0.50 | $1.00 |
+| gpt-5.5 (<272K context length) | $5.00 | $30.00 | $0.50 | - | - | $10.00 | $45.00 | $1.00 | - | - |
+| gpt-5.5-pro (<272K context length) | $30.00 | $180.00 | - | - | - | $60.00 | $270.00 | - | - | - |
+| gpt-5.4 (<272K context length) | $2.50 | $15.00 | $0.25 | - | - | $5.00 | $22.50 | $0.50 | - | - |
+| gpt-5.4-pro (<272K context length) | $30.00 | $180.00 | - | - | - | $60.00 | $270.00 | - | - | - |
+
+| Model | Input | Output | Cached input |
+| --- | --- | --- | --- |
+| gpt-5.4-mini | $0.75 | $4.50 | $0.075 |
+| gpt-5.4-nano | $0.20 | $1.25 | $0.02 |
+| gpt-5.2 | $1.75 | $14.00 | $0.175 |
+| gpt-5.2-pro | $21.00 | $168.00 | - |
+| gpt-5.1 | $1.25 | $10.00 | $0.125 |
+| gpt-4.1 | $2.00 | $8.00 | $0.50 |
+| gpt-4.1-mini | $0.40 | $1.60 | $0.10 |
+| gpt-4o | $2.50 | $10.00 | $1.25 |
+| gpt-4o-mini | $0.15 | $0.60 | $0.075 |
+
+
+<a id="background-completion-windows"></a>
+      
+
+
+For GPT‑6.3 Astra, GPT‑6.2 Astra, GPT‑6.2 Sol, GPT‑6.1 Terra, and GPT‑6 Luna, model token rates for [eligible background requests](https://developers.openai.com/api/docs/guides/background.md#use-discounted-completion-windows) are 30% below Standard for the 2‑hour completion window and 40% below Standard for the 8‑hour completion window.
+
+      
+
+    
+
+    
+
+      
 Fast
-| Prompt caching
-|
-Model | Input | Output | Cached input | 30m write | 12h write |
-gpt-6.3-astra | Short $16.00 Long $32.00 | Short $80.00 Long $120.00 | Short $0.80 Long $1.60 | Short $20.00 Long $40.00 | Short $40.00 Long $80.00 |
-gpt-6.2-sol | Short $4.00 Long $8.00 | Short $20.00 Long $30.00 | Short $0.20 Long $0.40 | Short $5.00 Long $10.00 | Short $10.00 Long $20.00 |
-gpt-6.1-terra | Short $2.00 Long $4.00 | Short $10.00 Long $15.00 | Short $0.10 Long $0.20 | Short $2.50 Long $5.00 | Short $5.00 Long $10.00 |
-gpt-6-luna | Short $0.20 Long $0.40 | Short $1.00 Long $1.50 | Short $0.02 Long $0.04 | Short $0.25 Long $0.50 | Short $0.50 Long $1.00 |
-All models
+
+
+      
+### Fast pricing data
+
+| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| gpt-6.3-astra | $16.00 | $80.00 | $0.80 | $20.00 | $40.00 | $32.00 | $120.00 | $1.60 | $40.00 | $80.00 |
+| gpt-6.2-sol | $4.00 | $20.00 | $0.20 | $5.00 | $10.00 | $8.00 | $30.00 | $0.40 | $10.00 | $20.00 |
+| gpt-6.1-terra | $2.00 | $10.00 | $0.10 | $2.50 | $5.00 | $4.00 | $15.00 | $0.20 | $5.00 | $10.00 |
+| gpt-6-luna | $0.20 | $1.00 | $0.02 | $0.25 | $0.50 | $0.40 | $1.50 | $0.04 | $0.50 | $1.00 |
+| gpt-6.2-astra | $16.00 | $80.00 | $0.80 | $20.00 | $40.00 | $32.00 | $120.00 | $1.60 | $40.00 | $80.00 |
+| gpt-6-astra | $20.00 | $100.00 | $2.00 | $25.00 | $50.00 | $40.00 | $150.00 | $4.00 | $50.00 | $100.00 |
+| gpt-6.1-sol | $4.00 | $20.00 | $0.20 | $5.00 | $10.00 | $8.00 | $30.00 | $0.40 | $10.00 | $20.00 |
+| gpt-6-sol | $4.00 | $20.00 | $0.40 | $5.00 | $10.00 | $8.00 | $30.00 | $0.80 | $10.00 | $20.00 |
+| gpt-5.6-sol | $10.00 | $60.00 | $1.00 | $12.50 | $25.00 | $20.00 | $90.00 | $2.00 | $25.00 | $50.00 |
+| gpt-5.6-terra | $4.00 | $24.00 | $0.40 | $5.00 | $10.00 | $8.00 | $36.00 | $0.80 | $10.00 | $20.00 |
+| gpt-5.6-luna | $0.40 | $2.40 | $0.04 | $0.50 | $1.00 | $0.80 | $3.60 | $0.08 | $1.00 | $2.00 |
+| gpt-5.5 (<272K context length) | $12.50 | $75.00 | $1.25 | - | - | - | - | - | - | - |
+| gpt-5.4 (<272K context length) | $5.00 | $30.00 | $0.50 | - | - | - | - | - | - | - |
+
+| Model | Input | Output | Cached input |
+| --- | --- | --- | --- |
+| gpt-5.4-mini | $1.50 | $9.00 | $0.15 |
+| gpt-5.2 | $3.50 | $28.00 | $0.35 |
+| gpt-5.1 | $2.50 | $20.00 | $0.25 |
+| gpt-4.1 | $3.50 | $14.00 | $0.875 |
+| gpt-4.1-mini | $0.70 | $2.80 | $0.175 |
+| gpt-4o | $4.25 | $17.00 | $2.125 |
+| gpt-4o-mini | $0.25 | $1.00 | $0.125 |
+
+      
+
+
 Priority processing was renamed Fast mode on July 30, 2026.
+
+      
+
+    
+
+    
+
+      
 Ultrafast
-| Prompt caching
-|
-Model | Input | Output | Cached input | 30m write | 12h write |
-gpt-6.2-astra | Short $24.00 Long $48.00 | Short $120.00 Long $180.00 | Short $1.20 Long $2.40 | Short $30.00 Long $60.00 | Short $60.00 Long $120.00 |
-gpt-6.2-sol | Short $6.00 Long $12.00 | Short $30.00 Long $45.00 | Short $0.30 Long $0.60 | Short $7.50 Long $15.00 | Short $15.00 Long $30.00 |
-All models
+
+      
+### Ultrafast pricing data
+
+| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| gpt-6.2-astra | $24.00 | $120.00 | $1.20 | $30.00 | $60.00 | $48.00 | $180.00 | $2.40 | $60.00 | $120.00 |
+| gpt-6.2-sol | $6.00 | $30.00 | $0.30 | $7.50 | $15.00 | $12.00 | $45.00 | $0.60 | $15.00 | $30.00 |
+| gpt-6-astra | $60.00 | $300.00 | $6.00 | $75.00 | $150.00 | $120.00 | $450.00 | $12.00 | $150.00 | $300.00 |
+| gpt-6.1-sol | $12.00 | $60.00 | $0.60 | $15.00 | $30.00 | $24.00 | $90.00 | $1.20 | $30.00 | $60.00 |
+
+
+      
+
+
 Promotional Ultrafast pricing for GPT-6.2 Astra and Sol ends February 28, 2027 (Pacific time). Starting March 1, Ultrafast costs 6× the Standard rate for these models.
+
+      
+
+    
+
+    
+
+      
 Batch
+
+      
+
+
 For GPT‑6.3 Astra, GPT‑6.2 Astra, and GPT‑6.2 Sol, these rates apply only to the Batch API. These models don’t support Flex processing.
-| Prompt caching
-|
-Model | Input | Output | Cached input | 30m write | 12h write |
-gpt-6.3-astra | Short $4.00 Long $8.00 | Short $20.00 Long $30.00 | Short $0.20 Long $0.40 | Short $5.00 Long $10.00 | Short $10.00 Long $20.00 |
-gpt-6.2-sol | Short $1.00 Long $2.00 | Short $5.00 Long $7.50 | Short $0.05 Long $0.10 | Short $1.25 Long $2.50 | Short $2.50 Long $5.00 |
-gpt-6.1-terra | Short $0.50 Long $1.00 | Short $2.50 Long $3.75 | Short $0.025 Long $0.05 | Short $0.625 Long $1.25 | Short $1.25 Long $2.50 |
-gpt-6-luna | Short $0.05 Long $0.10 | Short $0.25 Long $0.375 | Short $0.005 Long $0.01 | Short $0.0625 Long $0.125 | Short $0.125 Long $0.25 |
-All models
-Regional processing (data residency) adds 10% for models released on or after March 5, 2026. FedRAMP adds 10%. For GPT‑6.3 Astra, the total premium is 10% when both apply. Private Inference (alpha) adds 40% to standard token rates and uses confidential computing to help protect prompts and responses during processing.
+
+      
+
+
+      
+### Batch pricing data
+
+#### Batch
+
+| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| gpt-6.3-astra | $4.00 | $20.00 | $0.20 | $5.00 | $10.00 | $8.00 | $30.00 | $0.40 | $10.00 | $20.00 |
+| gpt-6.2-sol | $1.00 | $5.00 | $0.05 | $1.25 | $2.50 | $2.00 | $7.50 | $0.10 | $2.50 | $5.00 |
+| gpt-6.1-terra | $0.50 | $2.50 | $0.025 | $0.625 | $1.25 | $1.00 | $3.75 | $0.05 | $1.25 | $2.50 |
+| gpt-6-luna | $0.05 | $0.25 | $0.005 | $0.0625 | $0.125 | $0.10 | $0.375 | $0.01 | $0.125 | $0.25 |
+| gpt-6.2-astra | $4.00 | $20.00 | $0.20 | $5.00 | $10.00 | $8.00 | $30.00 | $0.40 | $10.00 | $20.00 |
+| gpt-6-astra | $5.00 | $25.00 | $0.50 | $6.25 | $12.50 | $10.00 | $37.50 | $1.00 | $12.50 | $25.00 |
+| gpt-6.1-sol | $1.00 | $5.00 | $0.05 | $1.25 | $2.50 | $2.00 | $7.50 | $0.10 | $2.50 | $5.00 |
+| gpt-6-sol | $1.00 | $5.00 | $0.10 | $1.25 | $2.50 | $2.00 | $7.50 | $0.20 | $2.50 | $5.00 |
+| gpt-5.6-sol | $2.50 | $15.00 | $0.25 | $3.125 | $6.25 | $5.00 | $22.50 | $0.50 | $6.25 | $12.50 |
+| gpt-5.6-terra | $1.00 | $6.00 | $0.10 | $1.25 | $2.50 | $2.00 | $9.00 | $0.20 | $2.50 | $5.00 |
+| gpt-5.6-luna | $0.10 | $0.60 | $0.01 | $0.125 | $0.25 | $0.20 | $0.90 | $0.02 | $0.25 | $0.50 |
+| gpt-5.5 (<272K context length) | $2.50 | $15.00 | $0.25 | - | - | $5.00 | $22.50 | $0.50 | - | - |
+| gpt-5.5-pro (<272K context length) | $15.00 | $90.00 | - | - | - | - | - | - | - | - |
+| gpt-5.4 (<272K context length) | $1.25 | $7.50 | $0.13 | - | - | $2.50 | $11.25 | $0.25 | - | - |
+| gpt-5.4-pro (<272K context length) | $15.00 | $90.00 | - | - | - | $30.00 | $135.00 | - | - | - |
+
+| Model | Input | Output | Cached input |
+| --- | --- | --- | --- |
+| gpt-5.4-mini | $0.375 | $2.25 | $0.0375 |
+| gpt-5.4-nano | $0.10 | $0.625 | $0.01 |
+| gpt-5.2 | $0.875 | $7.00 | $0.0875 |
+| gpt-5.2-pro | $10.50 | $84.00 | - |
+| gpt-5.1 | $0.625 | $5.00 | $0.0625 |
+| gpt-4.1 | $1.00 | $4.00 | - |
+| gpt-4.1-mini | $0.20 | $0.80 | - |
+| gpt-4o | $1.25 | $5.00 | - |
+| gpt-4o-mini | $0.075 | $0.30 | - |
+
+#### Flex
+
+| Model | Short context input | Short context output | Short context cached input | Short context 30m write | Short context 12h write | Long context input | Long context output | Long context cached input | Long context 30m write | Long context 12h write |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| gpt-6-astra | $5.00 | $25.00 | $0.50 | $6.25 | $12.50 | $10.00 | $37.50 | $1.00 | $12.50 | $25.00 |
+| gpt-6.1-sol | $1.00 | $5.00 | $0.05 | $1.25 | $2.50 | $2.00 | $7.50 | $0.10 | $2.50 | $5.00 |
+| gpt-6.1-terra | $0.50 | $2.50 | $0.025 | $0.625 | $1.25 | $1.00 | $3.75 | $0.05 | $1.25 | $2.50 |
+| gpt-6-luna | $0.05 | $0.25 | $0.005 | $0.0625 | $0.125 | $0.10 | $0.375 | $0.01 | $0.125 | $0.25 |
+| gpt-6-sol | $1.00 | $5.00 | $0.10 | $1.25 | $2.50 | $2.00 | $7.50 | $0.20 | $2.50 | $5.00 |
+| gpt-5.6-sol | $2.50 | $15.00 | $0.25 | $3.125 | $6.25 | $5.00 | $22.50 | $0.50 | $6.25 | $12.50 |
+| gpt-5.6-terra | $1.00 | $6.00 | $0.10 | $1.25 | $2.50 | $2.00 | $9.00 | $0.20 | $2.50 | $5.00 |
+| gpt-5.6-luna | $0.10 | $0.60 | $0.01 | $0.125 | $0.25 | $0.20 | $0.90 | $0.02 | $0.25 | $0.50 |
+| gpt-5.5 (<272K context length) | $2.50 | $15.00 | $0.25 | - | - | $5.00 | $22.50 | $0.50 | - | - |
+| gpt-5.5-pro (<272K context length) | $15.00 | $90.00 | - | - | - | - | - | - | - | - |
+| gpt-5.4 (<272K context length) | $1.25 | $7.50 | $0.13 | - | - | $2.50 | $11.25 | $0.25 | - | - |
+| gpt-5.4-pro (<272K context length) | $15.00 | $90.00 | - | - | - | $30.00 | $135.00 | - | - | - |
+
+| Model | Input | Output | Cached input |
+| --- | --- | --- | --- |
+| gpt-5.4-mini | $0.375 | $2.25 | $0.0375 |
+| gpt-5.4-nano | $0.10 | $0.625 | $0.01 |
+| gpt-5.2 | $0.875 | $7.00 | $0.0875 |
+| gpt-5.1 | $0.625 | $5.00 | $0.0625 |
+
+
+  
+
+
+Regional processing (data residency) adds 10% for models released on or after March 5, 2026. FedRAMP adds 10%. For GPT‑6.3 Astra, the total premium is 10% when both apply. [Private Inference](https://openai.com/business/private-intelligence/) (alpha) adds 40% to standard token rates and uses confidential computing to help protect prompts and responses during processing.
+
+  
+
+
+
+
+
+
+
+<a id="image-tokens"></a>
+  
+
 Multimodal models
+
+
+  
 Prices per 1M tokens unless noted.
+
+
+
+
+
+  
+
+
+<a id="image-generation"></a>
+    
+
 Images
+
+
+  
+
+
+  
 Speed
-StandardBatch
+
+  
+
 Standard
-Model | Modality | Input | Output | Cached input |
-gpt-image-2.6-sunburst | Image | $8.00 | $30.00 | $2.00 |
-Text | $5.00 | - | $1.25 |
-gpt-image-2.6-flare | Image | $8.00 | $30.00 | $2.00 |
-Text | $5.00 | - | $1.25 |
-All models
+
+
+      
+### Grouped Pricing Table data
+
+| Model | Modality | Input | Output | Cached input |
+| --- | --- | --- | --- | --- |
+| gpt-image-2.6-sunburst | Image | $8.00 | $30.00 | $2.00 |
+| gpt-image-2.6-sunburst | Text | $5.00 | - | $1.25 |
+| gpt-image-2.6-flare | Image | $8.00 | $30.00 | $2.00 |
+| gpt-image-2.6-flare | Text | $5.00 | - | $1.25 |
+| gpt-image-2.5-sunburst | Image | $8.00 | $30.00 | $2.00 |
+| gpt-image-2.5-sunburst | Text | $5.00 | - | $1.25 |
+| gpt-image-2.5-flare | Image | $8.00 | $30.00 | $2.00 |
+| gpt-image-2.5-flare | Text | $5.00 | - | $1.25 |
+| gpt-image-2 | Image | $8.00 | $30.00 | $2.00 |
+| gpt-image-2 | Text | $5.00 | - | $1.25 |
+
+Cached input rates for GPT Image 2 and GPT-Image-2.5 only apply to images generated with the Responses API. [Learn more](https://developers.openai.com/api/docs/guides/image-generation.md#cached-input-pricing).
+
+    
+
+    
+
+      
 Batch
-Model | Modality | Input | Output | Cached input |
-gpt-image-2.6-sunburst | Image | $4.00 | $15.00 | $1.00 |
-Text | $2.50 | - | $0.625 |
-gpt-image-2.6-flare | Image | $4.00 | $15.00 | $1.00 |
-Text | $2.50 | - | $0.625 |
-All models
-For image generation cost estimates, use the calculator in the image generation guide.
-OpenAI bills image generation API usage separately from your ChatGPT subscription. Check whether you can claim API credits.
+
+
+      
+### Grouped Pricing Table data
+
+| Model | Modality | Input | Output | Cached input |
+| --- | --- | --- | --- | --- |
+| gpt-image-2.6-sunburst | Image | $4.00 | $15.00 | $1.00 |
+| gpt-image-2.6-sunburst | Text | $2.50 | - | $0.625 |
+| gpt-image-2.6-flare | Image | $4.00 | $15.00 | $1.00 |
+| gpt-image-2.6-flare | Text | $2.50 | - | $0.625 |
+| gpt-image-2.5-sunburst | Image | $4.00 | $15.00 | $1.00 |
+| gpt-image-2.5-sunburst | Text | $2.50 | - | $0.625 |
+| gpt-image-2.5-flare | Image | $4.00 | $15.00 | $1.00 |
+| gpt-image-2.5-flare | Text | $2.50 | - | $0.625 |
+| gpt-image-2 | Image | $4.00 | $15.00 | $1.00 |
+| gpt-image-2 | Text | $2.50 | - | $0.625 |
+
+Cached input rates for GPT Image 2 and GPT-Image-2.5 only apply to images generated with the Responses API. [Learn more](https://developers.openai.com/api/docs/guides/image-generation.md#cached-input-pricing).
+
+
+
+
+
+
+
+For image generation cost estimates, use the [calculator in the image generation guide](https://developers.openai.com/api/docs/guides/image-generation.md#calculating-costs).
+
+OpenAI bills image generation API usage separately from your ChatGPT subscription. Check [whether you can claim API credits](https://developers.openai.com/api/docs/guides/chatgpt-api-credits.md#eligibility).
+
+
+
+
+
+
+<a id="audio"></a>
+  
+
 Audio
+
+
+
+
+
+
+
+<a id="live-session-duration"></a>
+  
+
 GPT-Live
-Model | Active audio | Active audio and video | Standby |
-gpt-live-1.2 | $0.05 / minute | $0.07 / minute | $0.02 / minute |
-All models
-GPT-Live bills sessions per second. For gpt-live-1.2, the $0.07 per minute video rate includes $0.05 for audio and $0.02 for video. The extra $0.02 applies only while the caller shares video. To estimate the total cost, add any backend model and tool charges separately.
+
+
+
+
+
+### Pricing Table data
+
+| Model | Active audio | Active audio and video | Standby |
+| --- | --- | --- | --- |
+| gpt-live-1.2 | $0.05 / minute | $0.07 / minute | $0.02 / minute |
+| gpt-live-1.1 | $0.05 / minute | - | $0.02 / minute |
+| gpt-live-1 | $0.05 / minute | - | $0.02 / minute |
+
+
+
+
+GPT-Live bills sessions per second. For `gpt-live-1.2`, the $0.07 per minute video rate includes $0.05 for audio and $0.02 for video. The extra $0.02 applies only while the caller shares video. To [estimate the total cost](https://developers.openai.com/api/docs/guides/voice-latency-cost.md?api=live#estimate-conversation-costs), add any backend model and tool charges separately.
+
+
+
+
+
+
+<a id="audio-tokens"></a>
+  
+
 GPT-Realtime
-Model | Modality | Input | Output | Cached input |
-gpt-realtime-2.1 | Audio | $32.00 | $64.00 | $0.40 |
-Text | $4.00 | $24.00 | $0.40 |
-Image | $5.00 | - | $0.50 |
-gpt-realtime-2.1-mini | Audio | $10.00 | $20.00 | $0.30 |
-Text | $0.60 | $2.40 | $0.06 |
-Image | $0.80 | - | $0.08 |
-All models
+
+
+
+
+
+### Grouped Pricing Table data
+
+| Model | Modality | Input | Output | Cached input |
+| --- | --- | --- | --- | --- |
+| gpt-realtime-2.1 | Audio | $32.00 | $64.00 | $0.40 |
+| gpt-realtime-2.1 | Text | $4.00 | $24.00 | $0.40 |
+| gpt-realtime-2.1 | Image | $5.00 | - | $0.50 |
+| gpt-realtime-2.1-mini | Audio | $10.00 | $20.00 | $0.30 |
+| gpt-realtime-2.1-mini | Text | $0.60 | $2.40 | $0.06 |
+| gpt-realtime-2.1-mini | Image | $0.80 | - | $0.08 |
+| gpt-realtime-2 | Audio | $32.00 | $64.00 | $0.40 |
+| gpt-realtime-2 | Text | $4.00 | $24.00 | $0.40 |
+| gpt-realtime-2 | Image | $5.00 | - | $0.50 |
+| gpt-realtime-1.5 | Audio | $32.00 | $64.00 | $0.40 |
+| gpt-realtime-1.5 | Text | $4.00 | $16.00 | $0.40 |
+| gpt-realtime-1.5 | Image | $5.00 | - | $0.50 |
+| gpt-realtime-mini | Audio | $10.00 | $20.00 | $0.30 |
+| gpt-realtime-mini | Text | $0.60 | $2.40 | $0.06 |
+| gpt-realtime-mini | Image | $0.80 | - | $0.08 |
+| gpt-realtime | Audio | $32.00 | $64.00 | $0.40 |
+| gpt-realtime | Text | $4.00 | $16.00 | $0.40 |
+| gpt-realtime | Image | $5.00 | - | $0.50 |
+
+
+
+  <a id="other-audio-models"></a>
+
+<a id="transcription-and-speech"></a>
+  
+
 Speech and transcription
-Model | Use case | Audio input | Text input | Text output | Estimated cost |
-gpt-realtime-translate | Live translation | - | - | - | $0.034 / minute |
-gpt-live-transcribe | Live transcription | - | - | - | $0.017 / minute |
-All models
-Model | Modality | Input | Output | Estimated cost |
-gpt-audio-1.5 | Audio | $32.00 | $64.00 | - |
-Text | $2.50 | $10.00 | - |
-All models
+
+
+
+
+
+### Grouped Pricing Table data
+
+| Model | Use case | Audio input | Text input | Text output | Estimated cost |
+| --- | --- | --- | --- | --- | --- |
+| gpt-realtime-translate | Live translation | - | - | - | $0.034 / minute |
+| gpt-live-transcribe | Live transcription | - | - | - | $0.017 / minute |
+| gpt-realtime-whisper | Live transcription | - | - | - | $0.017 / minute |
+| gpt-transcribe | Transcription | - | - | - | $0.0045 / minute |
+| gpt-4o-transcribe | Transcription | $6.00 | $2.50 | $10.00 | $0.006 / minute |
+| gpt-4o-mini-transcribe | Transcription | $3.00 | $1.25 | $5.00 | $0.003 / minute |
+| gpt-4o-transcribe-diarize | Transcription + diarization | $6.00 | $2.50 | $10.00 | $0.006 / minute |
+| Whisper | Transcription | - | - | - | $0.006 / minute |
+
+
+### Grouped Pricing Table data
+
+| Model | Modality | Input | Output | Estimated cost |
+| --- | --- | --- | --- | --- |
+| gpt-audio-1.5 | Audio | $32.00 | $64.00 | - |
+| gpt-audio-1.5 | Text | $2.50 | $10.00 | - |
+| gpt-audio-mini | Audio | $10.00 | $20.00 | - |
+| gpt-audio-mini | Text | $0.60 | $2.40 | - |
+| gpt-audio | Audio | $32.00 | $64.00 | - |
+| gpt-audio | Text | $2.50 | $10.00 | - |
+| gpt-4o-mini-tts | Audio | - | $12.00 | - |
+| gpt-4o-mini-tts | Text | $0.60 | - | - |
+| tts-1 | Text | $15.00 / 1M characters | - | - |
+| tts-1-hd | Text | $30.00 / 1M characters | - | - |
+
+
+
+
+<a id="audio-perception"></a>
+  
+
+
+
+<a id="audio-understanding"></a>
+  
+
 Audio understanding
-Model | Modality | Input | Cached input |
-gpt-6.3-astra | Audio | $8.00 | $0.40 |
-Audio understanding uses about 600 tokens of context per minute. OpenAI bills 20 input tokens per second, or 1,200 per minute. This count already includes the 2× audio multiplier. Prices are per 1M tokens at the Standard rate for short context.
+
+
+
+
+
+### Grouped Pricing Table data
+
+| Model | Modality | Input | Cached input |
+| --- | --- | --- | --- |
+| gpt-6.3-astra | Audio | $8.00 | $0.40 |
+
+
+
+
+[Audio understanding](https://developers.openai.com/api/docs/guides/audio-understanding.md) uses about 600 tokens of context per minute. OpenAI bills 20 input tokens per second, or 1,200 per minute. This count already includes the 2× audio multiplier. Prices are per 1M tokens at the [Standard rate for short context](#text-tokens).
+
+
+
+
+
+  
+
+
+<a id="specialized-models"></a>
+    
+
 Specialized models
+
+
+  
+
+  
 Speed
-Context length
-ShortLong
-Prices per 1M tokens.
-StandardFast
+
+  
+
+    Prices per 1M tokens.
+
+
+  
+
 Standard
-| Prompt caching
-|
-Category | Model | Input | Output | Cached input | 30m write | 12h write |
-CyberTrusted Access: Daybreak | gpt-6-cyber | Short $20.00 Long $40.00 | Short $100.00 Long $150.00 | Short $2.00 Long $4.00 | Short $25.00 Long $50.00 | Short $50.00 Long $100.00 |
-Life SciencesTrusted Access: Rosalind | gpt-6-rosalind | Short $10.00 Long $20.00 | Short $50.00 Long $75.00 | Short $1.00 Long $2.00 | Short $12.50 Long $25.00 | Short $25.00 Long $50.00 |
-Legal model configurations | gpt-6.2-astra-law | Short $8.00 Long $16.00 | Short $40.00 Long $60.00 | Short $0.40 Long $0.80 | Short $10.00 Long $20.00 | Short $20.00 Long $40.00 |
-Healthcare model configurations | gpt-6.3-astra-healthcare | Short $8.00 Long $16.00 | Short $40.00 Long $60.00 | Short $0.40 Long $0.80 | Short $10.00 Long $20.00 | Short $20.00 Long $40.00 |
-gpt-6.2-astra-healthcare | Short $8.00 Long $16.00 | Short $40.00 Long $60.00 | Short $0.40 Long $0.80 | Short $10.00 Long $20.00 | Short $20.00 Long $40.00 |
-ChatGPT | chat-latest | $5.00 | $30.00 | $0.50 | - | - |
-All models
-For GPT-6 Astra for Law, GPT-6.2 Astra for Law, GPT-6 Rosalind, and the Healthcare model configurations listed here, promotional pricing is available at least through December 31, 2026.
-Regional processing (data residency) endpoints are charged a 10% uplift for models released on or after March 5, 2026. For standalone FedRAMP endpoints, GPT-6 Rosalind rates are 10% above the corresponding global rates.
+
+
+      
+### Grouped Pricing Table data
+
+| Category | Model | Input | Output | Cached input | 30m write | 12h write |
+| --- | --- | --- | --- | --- | --- | --- |
+| <a id="cyber-models"></a>Cyber — Trusted Access: [Daybreak](https://openai.com/daybreak/) | gpt-6.2-cyber (short context) | $40.00 | $200.00 | $2.00 | $50.00 | $100.00 |
+| Cyber — Trusted Access: [Daybreak](https://openai.com/daybreak/) | gpt-6.2-cyber (long context) | $80.00 | $300.00 | $4.00 | $100.00 | $200.00 |
+| Cyber — Trusted Access: [Daybreak](https://openai.com/daybreak/) | gpt-6-cyber (short context) | $20.00 | $100.00 | $2.00 | $25.00 | $50.00 |
+| Cyber — Trusted Access: [Daybreak](https://openai.com/daybreak/) | gpt-6-cyber (long context) | $40.00 | $150.00 | $4.00 | $50.00 | $100.00 |
+| Cyber — Trusted Access: [Daybreak](https://openai.com/daybreak/) | gpt-5.6-cyber (short context) | $12.50 | $75.00 | $1.25 | $15.625 | $31.25 |
+| Cyber — Trusted Access: [Daybreak](https://openai.com/daybreak/) | gpt-5.6-cyber (long context) | - | - | - | - | - |
+| Cyber — Trusted Access: [Daybreak](https://openai.com/daybreak/) | gpt-5.5-cyber-preview (short context) | $12.50 | $75.00 | $1.25 | - | - |
+| Cyber — Trusted Access: [Daybreak](https://openai.com/daybreak/) | gpt-5.5-cyber-preview (long context) | - | - | - | - | - |
+| <a id="life-sciences-models"></a>Life Sciences — Trusted Access: [Rosalind](https://help.openai.com/en/articles/20001193-gpt-rosalind-for-life-sciences-research) | gpt-6-rosalind (short context) | $10.00 | $50.00 | $1.00 | $12.50 | $25.00 |
+| Life Sciences — Trusted Access: [Rosalind](https://help.openai.com/en/articles/20001193-gpt-rosalind-for-life-sciences-research) | gpt-6-rosalind (long context) | $20.00 | $75.00 | $2.00 | $25.00 | $50.00 |
+| Life Sciences — Trusted Access: [Rosalind](https://help.openai.com/en/articles/20001193-gpt-rosalind-for-life-sciences-research) | gpt-rosalind-research (short context) | $5.00 | $25.00 | $0.50 | - | - |
+| Life Sciences — Trusted Access: [Rosalind](https://help.openai.com/en/articles/20001193-gpt-rosalind-for-life-sciences-research) | gpt-rosalind-research (long context) | - | - | - | - | - |
+| Life Sciences — Trusted Access: [Rosalind](https://help.openai.com/en/articles/20001193-gpt-rosalind-for-life-sciences-research) | gpt-rosalind-discovery (short context) | $5.00 | $25.00 | $0.50 | - | - |
+| Life Sciences — Trusted Access: [Rosalind](https://help.openai.com/en/articles/20001193-gpt-rosalind-for-life-sciences-research) | gpt-rosalind-discovery (long context) | - | - | - | - | - |
+| <a id="legal-model-configurations"></a>Legal model configurations | gpt-6.3-astra-law (short context) | $8.00 | $40.00 | $0.40 | $10.00 | $20.00 |
+| Legal model configurations | gpt-6.3-astra-law (long context) | $16.00 | $60.00 | $0.80 | $20.00 | $40.00 |
+| Legal model configurations | gpt-6.2-astra-law (short context) | $8.00 | $40.00 | $0.40 | $10.00 | $20.00 |
+| Legal model configurations | gpt-6.2-astra-law (long context) | $16.00 | $60.00 | $0.80 | $20.00 | $40.00 |
+| Legal model configurations | gpt-6-astra-law (short context) | $10.00 | $50.00 | $1.00 | - | - |
+| Legal model configurations | gpt-6-astra-law (long context) | $20.00 | $75.00 | $2.00 | - | - |
+| <a id="healthcare-model-configurations"></a>Healthcare model configurations | gpt-6.3-astra-healthcare (short context) | $8.00 | $40.00 | $0.40 | $10.00 | $20.00 |
+| Healthcare model configurations | gpt-6.3-astra-healthcare (long context) | $16.00 | $60.00 | $0.80 | $20.00 | $40.00 |
+| Healthcare model configurations | gpt-6.2-astra-healthcare (short context) | $8.00 | $40.00 | $0.40 | $10.00 | $20.00 |
+| Healthcare model configurations | gpt-6.2-astra-healthcare (long context) | $16.00 | $60.00 | $0.80 | $20.00 | $40.00 |
+| Healthcare model configurations | gpt-6.2-sol-healthcare (short context) | $2.00 | $10.00 | $0.10 | $2.50 | $5.00 |
+| Healthcare model configurations | gpt-6.2-sol-healthcare (long context) | $4.00 | $15.00 | $0.20 | $5.00 | $10.00 |
+| Healthcare model configurations | gpt-6-astra-healthcare (short context) | $10.00 | $50.00 | $1.00 | - | - |
+| Healthcare model configurations | gpt-6-astra-healthcare (long context) | $20.00 | $75.00 | $2.00 | - | - |
+| Healthcare model configurations | gpt-6.1-sol-healthcare (short context) | $2.00 | $10.00 | $0.10 | - | - |
+| Healthcare model configurations | gpt-6.1-sol-healthcare (long context) | $4.00 | $15.00 | $0.20 | - | - |
+| Healthcare model configurations | gpt-6.1-terra-healthcare (short context) | $1.00 | $5.00 | $0.05 | $1.25 | $2.50 |
+| Healthcare model configurations | gpt-6.1-terra-healthcare (long context) | $2.00 | $7.50 | $0.10 | $2.50 | $5.00 |
+| Healthcare model configurations | gpt-6-luna-healthcare (short context) | $0.10 | $0.50 | $0.01 | $0.125 | $0.25 |
+| Healthcare model configurations | gpt-6-luna-healthcare (long context) | $0.20 | $0.75 | $0.02 | $0.25 | $0.50 |
+| ChatGPT | chat-latest | $5.00 | $30.00 | $0.50 | - | - |
+| Codex | gpt-5.3-codex | $1.75 | $14.00 | $0.175 | - | - |
+| Search | gpt-5-search-api | $1.25 | $10.00 | $0.125 | - | - |
+| Embedding | text-embedding-3-small | $0.02 | - | - | - | - |
+| Embedding | text-embedding-3-large | $0.13 | - | - | - | - |
+| Embedding | text-embedding-ada-002 | $0.10 | - | - | - | - |
+| Moderation | omni-moderation-latest | Free | - | - | - | - |
+
+For GPT-6.3 Astra for Law, promotional pricing is available through March 31, 2027. For GPT-6 Astra for Law, GPT-6.2 Astra for Law, GPT-6 Rosalind, and the Healthcare model configurations listed here, promotional pricing is available at least through December 31, 2026. Regional processing (data residency) endpoints are charged a 10% uplift for models released on or after March 5, 2026. For standalone FedRAMP endpoints, GPT-6 Rosalind rates are 10% above the corresponding global rates.
+
+    
+
+    
+
+      
 Fast
-| Prompt caching
-|
-Category | Model | Input | Output | Cached input |
-Healthcare model configurations | gpt-6.3-astra-healthcare | Short $16.00 Long $32.00 | Short $80.00 Long $120.00 | Short $0.80 Long $1.60 |
-gpt-6.2-astra-healthcare | Short $16.00 Long $32.00 | Short $80.00 Long $120.00 | Short $0.80 Long $1.60 |
-All models
+
+
+      
+### Grouped Pricing Table data
+
+| Category | Model | Input | Output | Cached input |
+| --- | --- | --- | --- | --- |
+| Healthcare model configurations | gpt-6.3-astra-healthcare (short context) | $16.00 | $80.00 | $0.80 |
+| Healthcare model configurations | gpt-6.3-astra-healthcare (long context) | $32.00 | $120.00 | $1.60 |
+| Healthcare model configurations | gpt-6.2-astra-healthcare (short context) | $16.00 | $80.00 | $0.80 |
+| Healthcare model configurations | gpt-6.2-astra-healthcare (long context) | $32.00 | $120.00 | $1.60 |
+| Healthcare model configurations | gpt-6.2-sol-healthcare (short context) | $4.00 | $20.00 | $0.20 |
+| Healthcare model configurations | gpt-6.2-sol-healthcare (long context) | $8.00 | $30.00 | $0.40 |
+| Healthcare model configurations | gpt-6-astra-healthcare (short context) | $20.00 | $100.00 | $2.00 |
+| Healthcare model configurations | gpt-6-astra-healthcare (long context) | $40.00 | $150.00 | $4.00 |
+| Healthcare model configurations | gpt-6.1-sol-healthcare (short context) | $4.00 | $20.00 | $0.20 |
+| Healthcare model configurations | gpt-6.1-sol-healthcare (long context) | $8.00 | $30.00 | $0.40 |
+| Healthcare model configurations | gpt-6.1-terra-healthcare (short context) | $2.00 | $10.00 | $0.10 |
+| Healthcare model configurations | gpt-6.1-terra-healthcare (long context) | $4.00 | $15.00 | $0.20 |
+| Healthcare model configurations | gpt-6-luna-healthcare (short context) | $0.20 | $1.00 | $0.02 |
+| Healthcare model configurations | gpt-6-luna-healthcare (long context) | $0.40 | $1.50 | $0.04 |
+| Codex | gpt-5.3-codex | $3.50 | $28.00 | $0.35 |
+
 Regional processing (data residency) endpoints are charged a 10% uplift for models released on or after March 5, 2026.
+
+
+
+
+
+
+
+<a id="built-in-tools"></a>
+  
+
 Tools
-Tool | Details | Pricing |
-Web search | Web search
-(incl. images) | $10.00 / 1k calls
-+ Search content tokens billed at model rates. |
-Web search preview
-(reasoning models) | $10.00 / 1k calls
-+ Search content tokens billed at model rates. |
-Web search preview
-(other models) | $25.00 / 1k calls
-+ Search content tokens are free. |
-Containers | Hosted Shell and Code Interpreter | 1 GB $0.03, 4 GB $0.12, 16 GB $0.48, 64 GB $1.92
-per 20-minute session per container |
-Video understanding | Frames and audio | Model input rates
-No additional fee per call |
-File search | Storage | $0.10 / GB per day
-1 GB free |
-Tool call | $2.50 / 1k calls |
-Agent Kit | ChatKit file and image upload storage | $0.10 / GB-day
-1 GB free |
-Tokens used for built-in tools are billed at the chosen model’s per-token rates.
+
+
+
+
+
+### Grouped Pricing Table data
+
+| Tool | Details | Pricing |
+| --- | --- | --- |
+| Web search | Web search (incl. images) | $10.00 / 1k calls + Search content tokens billed at model rates. |
+| Web search | Web search preview (reasoning models) | $10.00 / 1k calls + Search content tokens billed at model rates. |
+| Web search | Web search preview (other models) | $25.00 / 1k calls + Search content tokens are free. |
+| Containers | Hosted Shell and Code Interpreter | 1 GB $0.03, 4 GB $0.12, 16 GB $0.48, 64 GB $1.92 per 20-minute session per container |
+| Video understanding | Frames and audio | Model input rates No additional fee per call |
+| File search | Storage | $0.10 / GB per day 1 GB free |
+| File search | Tool call | $2.50 / 1k calls |
+| Agent Kit | ChatKit file and image upload storage | $0.10 / GB-day 1 GB free |
+
+
+
+
+Tokens used for built-in tools are billed at the chosen model's per-token rates.
 GB refers to binary gigabytes (also known as gibibytes), where 1 GB is 2^30 bytes.
 Agent Kit’s free storage allowance applies per account per month.
+
 Web search content tokens are tokens retrieved from the search index and fed to the model alongside your prompt to generate an answer.
-For gpt-4o-mini and gpt-4.1-mini with the non-preview web search tool, search content tokens are billed as a fixed block of 8,000 input tokens per call.
-For video understanding, you pay for the frames and audio the model processes. To estimate the cost, use the number and resolution of the frames and the duration of the audio. Count repeated reads of the same segment.
+For `gpt-4o-mini` and `gpt-4.1-mini` with the non-preview web search tool, search content tokens are billed as a fixed block of 8,000 input tokens per call.
+
+For [video understanding](https://developers.openai.com/api/docs/guides/tools-video-understanding.md), you pay for the frames and [audio](#audio-understanding) the model processes. To [estimate the cost](https://developers.openai.com/api/docs/guides/tools-video-understanding.md#estimate-cost), use the number and resolution of the frames and the duration of the audio. Count repeated reads of the same segment.
+
 File search tool call pricing applies to the Responses API only.
-Container pricing includes Hosted Shell and Code Interpreter.
+Container pricing includes [Hosted Shell](https://developers.openai.com/api/docs/guides/tools-shell.md#hosted-shell-quickstart) and [Code Interpreter](https://developers.openai.com/api/docs/guides/tools-code-interpreter.md).
 Eligible container sessions will be billed by the minute, with a 5-minute minimum per session.
+
+
+
+
+
+
+<a id="cloud-platforms"></a>
+  
+
 Cloud platforms
+
+
+  
 OpenAI models on Amazon Bedrock, Google Cloud Vertex AI, and Microsoft Azure are billed through those services.
-Amazon Bedrock pricing
-Google Vertex pricing
-Microsoft Azure pricing
+
+
+
+
+
+
+- [Amazon Bedrock pricing](https://aws.amazon.com/bedrock/pricing/)
+- [Google Vertex pricing](https://cloud.google.com/model-garden/partner-models/pricing#openais-models)
+- [Microsoft Azure pricing](https://azure.microsoft.com/en-us/pricing/details/azure-openai/)
+
+
+
+
+
+  
+
+
+<a id="fine-tuning"></a>
+    
+
 Fine-tuning
+
+
+    
 Prices per 1M tokens.
-Fine-tuning is closed to new users. Starting December 15, 2026, you can’t submit new self-serve fine-tuning jobs.
+
+  
+
+  
+
+
+Fine-tuning is closed to new users. Starting December 15, 2026, you can't submit new self-serve fine-tuning jobs.
 Fine-tuned models remain available for inference until their base models shut down.
-Deprecation timeline.
+[Deprecation timeline](https://developers.openai.com/api/docs/deprecations.md#update-to-openais-self-serve-fine-tuning).
+
+  
+
+
+  
 Speed
-StandardBatch
+
+  
+
 Standard
-Model | Training | Input | Output | Cached input |
-gpt-4.1-2025-04-14 Deprecated | $25.00 | $3.00 | $12.00 | $0.75 |
-gpt-4.1-mini-2025-04-14 Deprecated | $5.00 | $0.80 | $3.20 | $0.20 |
-All models
+
+
+      
+### Pricing Table data
+
+| Model | Training | Input | Output | Cached input |
+| --- | --- | --- | --- | --- |
+| gpt-4.1-2025-04-14 | $25.00 | $3.00 | $12.00 | $0.75 |
+| gpt-4.1-mini-2025-04-14 | $5.00 | $0.80 | $3.20 | $0.20 |
+| gpt-4o-2024-08-06 | $25.00 | $3.75 | $15.00 | $1.875 |
+| gpt-4o-mini-2024-07-18 | $3.00 | $0.30 | $1.20 | $0.15 |
+
+    
+
+    
+
+      
 Batch
-Model | Training | Input | Output | Cached input |
-gpt-4.1-2025-04-14 Deprecated | $25.00 | $1.50 | $6.00 | $0.50 |
-gpt-4.1-mini-2025-04-14 Deprecated | $5.00 | $0.40 | $1.60 | $0.10 |
-All models
-Next
-Model selection
-Ask AI
-Docs agent
-Loading docs agent...
+
+
+      
+### Pricing Table data
+
+| Model | Training | Input | Output | Cached input |
+| --- | --- | --- | --- | --- |
+| gpt-4.1-2025-04-14 | $25.00 | $1.50 | $6.00 | $0.50 |
+| gpt-4.1-mini-2025-04-14 | $5.00 | $0.40 | $1.60 | $0.10 |
+| gpt-4o-2024-08-06 | $25.00 | $2.225 | $12.50 | $0.90 |
+| gpt-4o-mini-2024-07-18 | $3.00 | $0.15 | $0.60 | $0.075 |
